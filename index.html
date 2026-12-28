@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập & Thi Thử Lịch Sử 10 (HKI 2026-2027)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro + Newsreader -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-paper: #F7F4EE;
+            --bg-card: #FFFDF9;
+            --ink-primary: #1A242B;
+            --ink-muted: #5C6B73;
+            --accent-teal: #1B4353;
+            --accent-gold: #B45309;
+            --border-hairline: #E5DEC9;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            line-height: 1.65;
+        }
+        .font-editorial {
+            font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #EFEAE0; }
+        ::-webkit-scrollbar-thumb { background: #C8BFA8; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A89D82; }
+        .tab-active {
+            border-bottom: 2.5px solid var(--accent-teal);
+            color: var(--accent-teal);
+            font-weight: 700;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.focus-mode .focus-hide {
+            display: none !important;
+        }
+        .editorial-table th {
+            background-color: #F2ECE0;
+            color: var(--accent-teal);
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--border-hairline);
+        }
+        .editorial-table td, .editorial-table th {
+            padding: 0.65rem 0.8rem;
+            border-color: var(--border-hairline);
+            vertical-align: top;
+        }
+        /* Print styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200/70 selection:text-slate-900">
+
+    <!-- Sticky Editorial Topbar -->
+    <header class="bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E5DEC9] sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-2.5 gap-3">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#1B4353] text-[#F7F4EE] flex items-center justify-center shadow-xs">
+                        <i class="fa-solid fa-landmark text-base text-amber-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-editorial text-lg sm:text-xl font-bold text-[#1A242B] leading-none">Lịch Sử 10 · HKI</h1>
+                            <span class="hidden sm:inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200/80">99 TN + 21 Đ/S</span>
+                        </div>
+                        <p class="text-[11px] text-[#5C6B73] mt-0.5">Đề cương 2026–2027 · Gửi mail: leyenanhthu2022@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div id="user-badge" class="text-[11px] sm:text-xs bg-[#F3EFE6] border border-[#E5DEC9] text-[#1B4353] px-3 py-1.5 rounded-full flex items-center gap-2 font-medium">
+                        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="connection-status">Đang khởi tạo...</span>
+                    </div>
+                    <button onclick="openFirebaseModal()" title="Cấu hình Firebase Realtime cho GitHub Pages" class="px-2.5 py-1.5 rounded-full border border-[#E5DEC9] bg-white hover:bg-[#F3EFE6] text-xs font-semibold text-[#1B4353] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-database text-amber-700"></i>
+                        <span class="hidden md:inline">Realtime DB</span>
+                    </button>
+                    <button onclick="toggleFocusMode()" id="focus-mode-btn" title="Chế độ tập trung làm bài" class="px-2.5 py-1.5 rounded-full border border-[#E5DEC9] bg-white hover:bg-[#F3EFE6] text-xs font-semibold text-[#5C6B73] transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="hidden sm:inline" id="focus-mode-label">Tập trung</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Tabs -->
+            <nav class="flex space-x-2 sm:space-x-6 overflow-x-auto text-sm text-[#5C6B73] -mb-px">
+                <button onclick="switchTab('theory')" id="tab-theory" class="tab-active whitespace-nowrap py-2.5 px-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-book-open"></i> Tổng ôn kiến thức
+                </button>
+                <button onclick="switchTab('exam')" id="tab-exam" class="whitespace-nowrap py-2.5 px-2 flex items-center gap-2 hover:text-[#1B4353] transition">
+                    <i class="fa-solid fa-pen-to-square"></i> Thi thử &amp; Ôn tập
+                </button>
+                <button onclick="switchTab('log')" id="tab-log" class="whitespace-nowrap py-2.5 px-2 flex items-center gap-2 hover:text-[#1B4353] transition">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Nhật ký Realtime
+                    <span id="log-count-badge" class="bg-[#1B4353]/10 text-[#1B4353] text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Compact Editorial Hero + Quick Lesson Jump -->
+    <section class="focus-hide border-b border-[#E5DEC9] bg-gradient-to-b from-[#F3EFE6] to-[#F7F4EE] no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.16em] font-bold text-amber-800 mb-1">Học phần Lịch sử 10 · Chuyên đề ôn tập</p>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#1A242B]">Tổng ôn &amp; Thi thử chuẩn cấu trúc đề cương</h2>
+                    <p class="text-xs sm:text-sm text-[#5C6B73] mt-1 max-w-2xl">Đầy đủ 6 phần kiến thức, 120 câu hỏi (99 trắc nghiệm nhiều lựa chọn + 21 câu Đúng/Sai kèm tư liệu), xáo trộn thông minh, chấm điểm tức thì và đồng bộ nhật ký.</p>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                    <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-xl px-3.5 py-2.5 text-center">
+                        <p class="text-[10px] uppercase font-bold text-[#5C6B73]">Phần học</p>
+                        <p class="text-lg font-extrabold text-[#1B4353]">6 bài</p>
+                    </div>
+                    <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-xl px-3.5 py-2.5 text-center">
+                        <p class="text-[10px] uppercase font-bold text-[#5C6B73]">Trắc nghiệm</p>
+                        <p class="text-lg font-extrabold text-amber-800">99 câu</p>
+                    </div>
+                    <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-xl px-3.5 py-2.5 text-center">
+                        <p class="text-[10px] uppercase font-bold text-[#5C6B73]">Đúng / Sai</p>
+                        <p class="text-lg font-extrabold text-[#1A242B]">21 câu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Lesson Navigation Bar -->
+            <div class="flex items-center gap-2 overflow-x-auto pt-4 mt-4 border-t border-[#E5DEC9]/80 pb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#5C6B73] shrink-0 mr-1">Điều hướng nhanh:</span>
+                <button onclick="quickJumpLesson('b1')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">Bài 1</button>
+                <button onclick="quickJumpLesson('b2')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">Bài 2</button>
+                <button onclick="quickJumpLesson('b3')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">Bài 3</button>
+                <button onclick="quickJumpLesson('b4')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">Bài 4</button>
+                <button onclick="quickJumpLesson('b5')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">Bài 5</button>
+                <button onclick="quickJumpLesson('b6')" class="px-3 py-1 rounded-full bg-[#FFFDF9] hover:bg-[#1B4353] hover:text-white border border-[#E5DEC9] text-xs font-semibold text-[#1A242B] transition shrink-0">CM Công nghiệp</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ==================== TAB 1: TỔNG ÔN KIẾN THỨC ==================== -->
+        <section id="section-theory" class="fade-in">
+            <div class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-4 sm:p-6 mb-6 shadow-2xs">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-editorial text-2xl font-bold text-[#1B4353]">Đề Cương Lý Thuyết Trọng Tâm</h2>
+                        <p class="text-xs sm:text-sm text-[#5C6B73]">Tìm kiếm từ khóa, thu gọn/mở rộng từng bài hoặc bấm <b>Làm bài riêng bài này</b>.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-[#5C6B73] text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="theory-search" oninput="renderTheory(currentTheoryFilter)" placeholder="Tìm từ khóa (ví dụ: Giáp cốt, Phục hưng...)" class="pl-9 pr-4 py-2 rounded-xl border border-[#E5DEC9] bg-[#F7F4EE]/60 text-sm focus:ring-2 focus:ring-[#1B4353]/30 focus:border-[#1B4353] outline-none w-full sm:w-72">
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="setAllTheoryCollapsed(false)" class="px-3 py-2 rounded-xl border border-[#E5DEC9] bg-white hover:bg-[#F3EFE6] text-xs font-semibold text-[#1B4353] transition">Mở tất cả</button>
+                            <button onclick="setAllTheoryCollapsed(true)" class="px-3 py-2 rounded-xl border border-[#E5DEC9] bg-white hover:bg-[#F3EFE6] text-xs font-semibold text-[#5C6B73] transition">Thu gọn</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-[#E5DEC9]/70" id="theory-filters">
+                    <button onclick="filterTheory('all')" data-lesson="all" class="theory-filter-btn bg-[#1B4353] text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Tất cả (6)</button>
+                    <button onclick="filterTheory('b1')" data-lesson="b1" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Bài 1</button>
+                    <button onclick="filterTheory('b2')" data-lesson="b2" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Bài 2</button>
+                    <button onclick="filterTheory('b3')" data-lesson="b3" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Bài 3</button>
+                    <button onclick="filterTheory('b4')" data-lesson="b4" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Bài 4</button>
+                    <button onclick="filterTheory('b5')" data-lesson="b5" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">Bài 5</button>
+                    <button onclick="filterTheory('b6')" data-lesson="b6" class="theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">CM Công nghiệp</button>
+                </div>
+            </div>
+
+            <div id="theory-content" class="space-y-5">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: THI THỬ & ÔN TẬP ==================== -->
+        <section id="section-exam" class="hidden fade-in">
+            <!-- Exam Setup Panel -->
+            <div id="exam-setup" class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 max-w-4xl mx-auto shadow-2xs">
+                <div class="text-center mb-7">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#1B4353] text-amber-300 mb-3 shadow-xs">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h2 class="font-editorial text-3xl font-bold text-[#1A242B]">Thiết Lập Bài Thi Thử</h2>
+                    <p class="text-sm text-[#5C6B73] mt-1">Hỗ trợ thi riêng từng bài hoặc thi tổng hợp toàn bộ 120 câu hỏi theo đề cương.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-[#5C6B73] mb-1.5">Họ và tên <span class="text-rose-600">*</span></label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-[#E5DEC9] bg-white focus:ring-2 focus:ring-[#1B4353]/30 focus:border-[#1B4353] outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-[#5C6B73] mb-1.5">Lớp <span class="text-rose-600">*</span></label>
+                        <input type="text" id="student-class" placeholder="Ví dụ: 10A1" class="w-full px-4 py-2.5 rounded-xl border border-[#E5DEC9] bg-white focus:ring-2 focus:ring-[#1B4353]/30 focus:border-[#1B4353] outline-none transition">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs uppercase tracking-wider font-bold text-[#5C6B73] mb-2.5">Chọn chế độ thi:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="exam-mode-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Shuffle Options -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-[#E5DEC9] bg-[#F7F4EE]/70 cursor-pointer">
+                        <span class="text-sm font-semibold text-[#1A242B] flex items-center gap-2">
+                            <i class="fa-solid fa-shuffle text-[#1B4353]"></i> Xáo trộn thứ tự câu hỏi
+                        </span>
+                        <input type="checkbox" id="opt-shuffle-q" checked class="w-4 h-4 accent-[#1B4353]">
+                    </label>
+                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-[#E5DEC9] bg-[#F7F4EE]/70 cursor-pointer">
+                        <span class="text-sm font-semibold text-[#1A242B] flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate text-amber-700"></i> Xáo trộn đáp án A/B/C/D
+                        </span>
+                        <input type="checkbox" id="opt-shuffle-o" checked class="w-4 h-4 accent-[#1B4353]">
+                    </label>
+                </div>
+
+                <div class="bg-[#F3EFE6] border border-[#E5DEC9] rounded-xl p-4 mb-6 text-sm text-[#1A242B] flex items-start gap-3">
+                    <i class="fa-solid fa-envelope-circle-check text-amber-700 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Chấm điểm chuẩn Đúng/Sai + Gửi mail + Nhật ký Realtime</p>
+                        <p class="text-[#5C6B73] text-xs sm:text-sm mt-0.5">Điểm Đúng/Sai tính theo từng ý (mỗi ý đúng đạt 1 đơn vị điểm cùng hệ quy đổi thang 10, hiển thị rõ số ý đúng từng câu). Sau khi nộp sẽ tự động gửi về <b>leyenanhthu2022@gmail.com</b> và lưu vào Nhật ký.</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <button onclick="startExam()" class="w-full sm:w-auto px-9 py-3.5 bg-[#1B4353] hover:bg-[#13313D] text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+                        <i class="fa-solid fa-play text-amber-300"></i> BẮT ĐẦU LÀM BÀI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Exam Panel -->
+            <div id="exam-active" class="hidden">
+                <!-- Sticky Exam Header Bar -->
+                <div class="bg-[#FFFDF9]/95 backdrop-blur-md rounded-2xl border border-[#E5DEC9] p-4 mb-5 sticky top-[106px] sm:top-[112px] z-30 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 id="active-exam-title" class="font-editorial font-bold text-[#1B4353] text-lg sm:text-xl">Bài thi</h3>
+                        <p id="active-student-info" class="text-xs text-[#5C6B73]"></p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="bg-amber-50 border border-amber-200 text-amber-900 px-3 py-1.5 rounded-xl font-mono font-bold text-sm flex items-center gap-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="exam-timer">00:00</span>
+                        </div>
+                        <button onclick="confirmSubmitExam()" class="px-5 py-2 bg-[#1B4353] hover:bg-[#13313D] text-white font-bold text-sm rounded-xl shadow-xs transition">
+                            <i class="fa-solid fa-paper-plane mr-1 text-amber-300"></i> Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Question Navigator Grid -->
+                    <aside class="lg:col-span-3 bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-4 lg:sticky lg:top-[196px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-[#1B4353]">Điều hướng câu hỏi</h4>
+                            <span id="progress-text" class="text-xs font-bold text-amber-800">0/0</span>
+                        </div>
+                        <div class="w-full bg-[#EFEAE0] rounded-full h-2 overflow-hidden mb-3">
+                            <div id="progress-bar" class="bg-[#1B4353] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <div id="question-nav-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-72 overflow-y-auto pr-1">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-3 pt-3 border-t border-[#E5DEC9] text-[11px] text-[#5C6B73]">
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-[#1B4353] inline-block"></i> Đã làm</span>
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-amber-400 inline-block"></i> Gắn cờ</span>
+                            <span class="flex items-center gap-1"><i class="w-3 h-3 rounded border border-[#D4CCB8] bg-white inline-block"></i> Chưa làm</span>
+                        </div>
+                    </aside>
+
+                    <!-- Right: Questions Container -->
+                    <div class="lg:col-span-9">
+                        <div id="questions-container" class="space-y-5">
+                            <!-- Part I: MCQ & Part II: True/False rendered here -->
+                        </div>
+
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button onclick="cancelExam()" class="w-full sm:w-auto px-6 py-3 bg-[#EFEAE0] hover:bg-[#E2DACB] text-[#1A242B] font-semibold rounded-xl transition">
+                                Hủy bài làm
+                            </button>
+                            <button onclick="confirmSubmitExam()" class="w-full sm:w-auto px-9 py-3 bg-[#1B4353] hover:bg-[#13313D] text-white font-bold rounded-xl shadow-md transition">
+                                <i class="fa-solid fa-check-double mr-2 text-amber-300"></i> Hoàn thành &amp; Nộp bài
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Result Panel -->
+            <div id="exam-result" class="hidden max-w-5xl mx-auto">
+                <div class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 text-center mb-6 shadow-2xs">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#1B4353] text-amber-300 mb-4">
+                        <i class="fa-solid fa-trophy text-3xl"></i>
+                    </div>
+                    <h2 class="font-editorial text-3xl font-bold text-[#1A242B]">Đã Nộp Bài &amp; Chấm Điểm</h2>
+                    <p id="result-meta" class="text-sm text-[#5C6B73] mt-1"></p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+                        <div class="bg-[#F3EFE6] border border-[#E5DEC9] rounded-xl p-4">
+                            <p class="text-[11px] text-[#5C6B73] font-bold uppercase">Tổng điểm (10)</p>
+                            <p id="result-score-10" class="text-3xl font-extrabold text-[#1B4353] mt-1">0.0</p>
+                        </div>
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                            <p class="text-[11px] text-emerald-800 font-bold uppercase">Trắc nghiệm đúng</p>
+                            <p id="result-mcq-correct" class="text-2xl font-bold text-emerald-900 mt-1">0/0</p>
+                        </div>
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+                            <p class="text-[11px] text-amber-800 font-bold uppercase">Ý Đúng/Sai đúng</p>
+                            <p id="result-tf-correct" class="text-2xl font-bold text-amber-950 mt-1">0/0</p>
+                        </div>
+                        <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-xl p-4">
+                            <p class="text-[11px] text-[#5C6B73] font-bold uppercase">Thời gian làm</p>
+                            <p id="result-duration" class="text-2xl font-bold text-[#1A242B] mt-1">00:00</p>
+                        </div>
+                    </div>
+
+                    <!-- Lesson Breakdown -->
+                    <div id="result-lesson-breakdown" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6 text-left">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div id="email-status-box" class="bg-[#F7F4EE] border border-[#E5DEC9] rounded-xl p-4 mb-6 text-left text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope text-[#1B4353] text-lg mt-0.5"></i>
+                            <div class="flex-1">
+                                <p class="font-bold text-[#1A242B]">Gửi kết quả về email chủ (leyenanhthu2022@gmail.com)</p>
+                                <p id="email-status-text" class="text-[#5C6B73] mt-0.5">Đang gửi tự động qua hệ thống FormSubmit...</p>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <button onclick="sendMailtoFallback()" class="px-3.5 py-1.5 bg-[#1B4353] hover:bg-[#13313D] text-white text-xs font-semibold rounded-lg transition">
+                                        <i class="fa-solid fa-paper-plane mr-1 text-amber-300"></i> Mở ứng dụng Email gửi ngay
+                                    </button>
+                                    <button onclick="copyResultText()" class="px-3.5 py-1.5 bg-white border border-[#E5DEC9] hover:bg-[#EFEAE0] text-[#1A242B] text-xs font-semibold rounded-lg transition">
+                                        <i class="fa-regular fa-copy mr-1"></i> Sao chép báo cáo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="switchTab('log')" class="px-6 py-2.5 bg-[#1A242B] hover:bg-black text-white font-semibold rounded-xl transition">
+                            <i class="fa-solid fa-clock-rotate-left mr-1"></i> Xem Nhật ký Realtime
+                        </button>
+                        <button onclick="resetToSetup()" class="px-6 py-2.5 bg-[#1B4353] hover:bg-[#13313D] text-white font-semibold rounded-xl transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Làm bài khác
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detailed Review -->
+                <div class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-6 shadow-2xs">
+                    <h3 class="font-editorial text-2xl font-bold text-[#1B4353] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-amber-700"></i> Xem lại chi tiết bài làm &amp; Đáp án chuẩn
+                    </h3>
+                    <div id="result-review-container" class="space-y-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: NHẬT KÝ BÀI LÀM ==================== -->
+        <section id="section-log" class="hidden fade-in">
+            <div class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-4 sm:p-6 mb-6 shadow-2xs">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="font-editorial text-2xl font-bold text-[#1B4353] flex items-center gap-2">
+                            <i class="fa-solid fa-server text-emerald-600"></i> Nhật Ký Bài Làm Thời Gian Thực
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#5C6B73]">Đồng bộ tức thì qua BroadcastChannel / Firebase Realtime DB để mọi người cùng tham khảo.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" id="log-search" oninput="renderLogs()" placeholder="Tìm tên hoặc lớp..." class="px-3.5 py-2 border border-[#E5DEC9] bg-white rounded-xl text-sm focus:ring-2 focus:ring-[#1B4353]/30 outline-none w-full sm:w-44">
+                        <select id="log-filter-exam" onchange="renderLogs()" class="px-3.5 py-2 border border-[#E5DEC9] bg-white rounded-xl text-sm focus:ring-2 focus:ring-[#1B4353]/30 outline-none">
+                            <option value="all">Tất cả bài thi</option>
+                            <option value="b1">Bài 1</option>
+                            <option value="b2">Bài 2</option>
+                            <option value="b3">Bài 3</option>
+                            <option value="b4">Bài 4</option>
+                            <option value="b5">Bài 5</option>
+                            <option value="b6">CM Công nghiệp</option>
+                            <option value="all_exam">Thi tổng hợp (120 câu)</option>
+                        </select>
+                        <button onclick="exportLogsCSV()" class="px-3.5 py-2 bg-[#1B4353] hover:bg-[#13313D] text-white text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-csv text-amber-300"></i> Xuất CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <div class="bg-[#F7F4EE] rounded-xl p-4 border border-[#E5DEC9]">
+                        <p class="text-[11px] uppercase font-bold text-[#5C6B73]">Tổng lượt nộp</p>
+                        <p id="stat-total-submissions" class="text-2xl font-extrabold text-[#1A242B] mt-1">0</p>
+                    </div>
+                    <div class="bg-[#F7F4EE] rounded-xl p-4 border border-[#E5DEC9]">
+                        <p class="text-[11px] uppercase font-bold text-[#5C6B73]">Điểm trung bình</p>
+                        <p id="stat-avg-score" class="text-2xl font-extrabold text-[#1B4353] mt-1">0.00</p>
+                    </div>
+                    <div class="bg-[#F7F4EE] rounded-xl p-4 border border-[#E5DEC9]">
+                        <p class="text-[11px] uppercase font-bold text-[#5C6B73]">Điểm cao nhất</p>
+                        <p id="stat-max-score" class="text-2xl font-extrabold text-emerald-700 mt-1">0.00</p>
+                    </div>
+                    <div class="bg-[#F7F4EE] rounded-xl p-4 border border-[#E5DEC9]">
+                        <p class="text-[11px] uppercase font-bold text-[#5C6B73]">Bài làm gần nhất</p>
+                        <p id="stat-latest-submission" class="text-sm font-bold text-amber-800 mt-2 truncate">Chưa có</p>
+                    </div>
+                </div>
+
+                <!-- Logs Table -->
+                <div class="overflow-x-auto rounded-xl border border-[#E5DEC9]">
+                    <table class="w-full text-left border-collapse editorial-table">
+                        <thead>
+                            <tr class="text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4">#</th>
+                                <th class="py-3 px-4">Họ và tên</th>
+                                <th class="py-3 px-4">Lớp</th>
+                                <th class="py-3 px-4">Bài thi</th>
+                                <th class="py-3 px-4 text-center">Điểm (10)</th>
+                                <th class="py-3 px-4">Thời gian nộp</th>
+                                <th class="py-3 px-4 text-center">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body" class="divide-y divide-[#E5DEC9]/70 text-sm bg-white">
+                            <tr>
+                                <td colspan="7" class="py-10 text-center text-[#5C6B73]">Chưa có bài làm nào được nộp.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#FFFDF9] border-t border-[#E5DEC9] py-4 mt-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-[#5C6B73]">
+            Hệ thống ôn tập &amp; thi thử Lịch sử 10 HK1 (2026–2027) · Sẵn sàng GitHub Pages · Gửi báo cáo về <span class="font-semibold text-[#1B4353]">leyenanhthu2022@gmail.com</span>
+        </div>
+    </footer>
+
+    <!-- Modal: Custom Alert/Confirm -->
+    <div id="custom-modal" class="fixed inset-0 bg-[#1A242B]/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-2xl shadow-xl max-w-md w-full p-6 fade-in">
+            <h3 id="modal-title" class="font-editorial text-xl font-bold text-[#1B4353] mb-2">Thông báo</h3>
+            <p id="modal-message" class="text-sm text-[#5C6B73] mb-6"></p>
+            <div class="flex justify-end gap-2" id="modal-actions">
+                <button onclick="closeCustomModal()" class="px-4 py-2 bg-[#1B4353] text-white text-sm font-semibold rounded-xl">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: View Submission Detail -->
+    <div id="detail-modal" class="fixed inset-0 bg-[#1A242B]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col fade-in">
+            <div class="flex items-center justify-between p-4 sm:p-5 border-b border-[#E5DEC9]">
+                <div>
+                    <h3 class="font-editorial text-xl font-bold text-[#1B4353]" id="detail-modal-title">Chi tiết bài làm</h3>
+                    <p class="text-xs text-[#5C6B73]" id="detail-modal-subtitle"></p>
+                </div>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-[#F3EFE6] hover:bg-[#E5DEC9] flex items-center justify-center text-[#1A242B] transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4" id="detail-modal-body">
+                <!-- Populated via JS -->
+            </div>
+            <div class="p-4 border-t border-[#E5DEC9] flex justify-end">
+                <button onclick="closeDetailModal()" class="px-5 py-2 bg-[#1B4353] hover:bg-[#13313D] text-white text-sm font-semibold rounded-xl transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Firebase Realtime DB Config (30s setup for GitHub Pages) -->
+    <div id="firebase-modal" class="fixed inset-0 bg-[#1A242B]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-2xl shadow-2xl max-w-xl w-full p-6 fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-editorial text-xl font-bold text-[#1B4353] flex items-center gap-2">
+                    <i class="fa-solid fa-database text-amber-700"></i> Cấu hình Realtime DB xuyên thiết bị
+                </h3>
+                <button onclick="closeFirebaseModal()" class="w-8 h-8 rounded-full bg-[#F3EFE6] flex items-center justify-center text-[#1A242B]">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5C6B73] mb-3">
+                Mặc định app dùng <b>BroadcastChannel + localStorage</b> (đồng bộ tức thì giữa các tab trên cùng máy). Khi đưa lên <b>GitHub Pages</b>, dán <code>databaseURL</code> của Firebase Realtime Database (hoặc JSON config) để mọi học sinh trên mọi máy thấy chung 1 nhật ký:
+            </p>
+            <textarea id="firebase-config-input" rows="5" placeholder='{"databaseURL":"https://your-project-default-rtdb.firebaseio.com"}' class="w-full p-3 rounded-xl border border-[#E5DEC9] bg-white font-mono text-xs focus:ring-2 focus:ring-[#1B4353]/30 outline-none mb-3"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="clearFirebaseConfig()" class="px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-xs font-semibold text-rose-700 hover:bg-rose-50 transition">Xóa cấu hình</button>
+                <div class="flex gap-2">
+                    <button onclick="closeFirebaseModal()" class="px-4 py-2 rounded-xl bg-[#EFEAE0] text-xs font-semibold text-[#1A242B]">Đóng</button>
+                    <button onclick="saveFirebaseConfig()" class="px-4 py-2 rounded-xl bg-[#1B4353] hover:bg-[#13313D] text-white text-xs font-semibold">Lưu &amp; Kết nối</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script + Realtime Sync (BroadcastChannel + Firebase RTDB REST/SDK) -->
+    <script type="module">
+        // ============================================================
+        // 1. DỮ LIỆU LÝ THUYẾT (TỔNG ÔN KIẾN THỨC - 6 BÀI + BẢNG)
+        // ============================================================
+        const THEORY_DATA = [
+            {
+                id: 'b1',
+                title: 'Bài 1: Hiện thực lịch sử và nhận thức lịch sử',
+                meta: '10 TN · 5 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">1. Lịch sử, hiện thực lịch sử và nhận thức lịch sử</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-[#334155]">
+                                <li><b>Lịch sử:</b> Là tất cả những gì diễn ra trong quá khứ, hoặc tác phẩm ghi chép về quá khứ, là một khoa học nghiên cứu về quá khứ của con người.</li>
+                                <li><b>Hiện thực lịch sử:</b> Là toàn bộ những gì đã diễn ra trong quá khứ, tồn tại khách quan, không phụ thuộc vào ý muốn chủ quan của con người. Có tính duy nhất, không thể thay đổi và luôn khách quan.</li>
+                                <li><b>Nhận thức lịch sử:</b> Là toàn bộ những tri thức, hiểu biết, ý niệm và hình dung của con người về quá khứ. Rất đa dạng, có thể thay đổi theo thời gian; vừa khách quan vừa chủ quan.</li>
+                                <li class="text-amber-800 font-semibold">Lưu ý: Hiện thực lịch sử có trước, Nhận thức lịch sử có sau.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">2. Đối tượng, chức năng, nhiệm vụ của Sử học</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-[#334155]">
+                                <li><b>Sử học:</b> Khoa học nghiên cứu về quá khứ của con người, phát hiện quy luật phát sinh, phát triển của xã hội loài người.</li>
+                                <li><b>Đối tượng:</b> Toàn bộ những hoạt động của con người trong quá khứ trên mọi lĩnh vực (chính trị, kinh tế, xã hội, văn hóa, quân sự, ngoại giao...).</li>
+                                <li><b>Chức năng:</b> Khoa học (khôi phục hiện thực lịch sử chính xác, khách quan) &amp; Xã hội (phục vụ cuộc sống hiện tại, bài học kinh nghiệm, giáo dục tư tưởng, tình cảm, đạo đức).</li>
+                                <li><b>Nhiệm vụ:</b> Giáo dưỡng (nhận thức); Giáo dục, nêu gương; Dự báo.</li>
+                            </ul>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 'b2',
+                title: 'Bài 2: Tri thức lịch sử và cuộc sống',
+                meta: '12 TN · 3 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">1. Sự cần thiết phải học tập lịch sử suốt đời</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-[#334155]">
+                                <li>Kho tàng tri thức lịch sử rất phong phú, đa dạng; tri thức ở nhà trường chỉ là một phần nhỏ.</li>
+                                <li>Tri thức lịch sử phát triển và biến đổi không ngừng gắn với nguồn sử liệu, quan điểm, nhận thức mới.</li>
+                                <li>Giúp mỗi người mở rộng, cập nhật kiến thức, tạo cơ hội mới trong nghề nghiệp và cuộc sống.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">2. Thu thập, xử lí thông tin và sử liệu</h4>
+                            <ul class="list-decimal pl-5 space-y-1 text-[#334155]">
+                                <li><b>Bước 1:</b> Lập thư mục và danh mục các nguồn sử liệu cần thu thập.</li>
+                                <li><b>Bước 2:</b> Sưu tầm, đọc và ghi chép thông tin sử liệu liên quan.</li>
+                                <li><b>Bước 3:</b> Chọn lọc, phân loại sử liệu.</li>
+                                <li><b>Bước 4:</b> Xác minh, đánh giá nguồn gốc, thời điểm ra đời và nội dung sử liệu.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">3. Kết nối tri thức, bài học lịch sử vào cuộc sống</h4>
+                            <p class="text-[#334155]">Học lịch sử để "ôn cố tri tân", hiểu rõ cội nguồn dân tộc, giải thích vấn đề thời sự hiện nay và giữ gìn giá trị truyền thống. Bảo tàng là nơi lưu giữ nhiều nguồn sử liệu quý giá.</p>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 'b3',
+                title: 'Bài 3: Sử học với công tác bảo tồn và phát huy giá trị di sản văn hóa, di sản thiên nhiên và phát triển du lịch',
+                meta: '20 TN · 6 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">1. Mối quan hệ giữa Sử học và bảo tồn di sản</h4>
+                            <p class="text-[#334155]">Việc phục dựng lại bức tranh quá khứ giúp xác định giá trị lịch sử, văn hóa, kiến trúc, mĩ thuật... của di sản. Đây là cơ sở khoa học cho công tác bảo tồn và phát huy giá trị đích thực vì sự phát triển bền vững.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">2. Vai trò bảo tồn di sản văn hóa và thiên nhiên</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-[#334155]">
+                                <li><b>Di sản vật thể</b> (thành quách, lăng tẩm, đền, tháp...): hạn chế tác động tiêu cực của tự nhiên và con người.</li>
+                                <li><b>Di sản phi vật thể</b> (Hát Xoan, Dân ca Quan họ...): sưu tầm, lưu giữ, truyền nghề, trình diễn để không bị mai một.</li>
+                                <li><b>Di sản thiên nhiên:</b> góp phần phát triển đa dạng sinh học, tăng giá trị khoa học và phát triển KT-XH địa phương.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">3. Sử học với phát triển du lịch</h4>
+                            <p class="text-[#334155]">Du lịch và bảo tồn di sản có mối quan hệ tương tác 2 chiều, thúc đẩy lẫn nhau. Doanh thu từ du lịch được tái đầu tư cho việc bảo tồn, tôn tạo, phục dựng di tích và nghiên cứu văn hóa phi vật thể.</p>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 'b4',
+                title: 'Bài 4: Khái niệm văn minh. Một số nền văn minh phương Đông thời kì cổ - trung đại',
+                meta: '14 TN · 5 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div>
+                            <h4 class="font-bold text-[#1B4353] text-base mb-1">1. Khái niệm văn hóa, văn minh</h4>
+                            <p class="text-[#334155]"><b>Văn hóa:</b> tổng thể những giá trị vật chất và tinh thần do con người sáng tạo ra trong lịch sử. <b>Văn minh:</b> trạng thái tiến bộ về cả vật chất và tinh thần, tức trạng thái phát triển cao của văn hóa.</p>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-[#E5DEC9]">
+                            <table class="w-full text-left border-collapse editorial-table text-xs sm:text-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Nền văn minh</th>
+                                        <th>Chữ viết &amp; Văn học</th>
+                                        <th>Khoa học – Tư tưởng – Tôn giáo</th>
+                                        <th>Kiến trúc, điêu khắc &amp; Phát minh</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-[#E5DEC9]/70">
+                                    <tr>
+                                        <td class="font-bold text-[#1B4353]">Ai Cập cổ đại</td>
+                                        <td>Chữ tượng hình trên giấy Pa-pi-rút hoặc khắc đá.</td>
+                                        <td>Toán học (hệ 10, số Pi ≈ 3,16), lịch pháp, thiên văn, ướp xác.</td>
+                                        <td>Kim tự tháp, tượng Nhân sư.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold text-amber-800">Trung Hoa cổ – trung đại</td>
+                                        <td>Giáp cốt văn, Kim văn, Tiểu triện; Kinh Thi, thơ Đường, tiểu thuyết Minh – Thanh.</td>
+                                        <td>Nho giáo (Khổng Tử), Đạo giáo, Phật giáo; Sử ký (Tư Mã Thiên); Tổ Xung Chi.</td>
+                                        <td>4 phát minh: giấy, in, thuốc súng, la bàn; Vạn Lí Trường Thành, Tử Cấm Thành.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold text-emerald-800">Ấn Độ cổ – trung đại</td>
+                                        <td>Chữ Bra-mi, San-krit (Phạn); Kinh Vê-đa, sử thi Ma-ha-bha-ra-ta, Ra-ma-y-a-na.</td>
+                                        <td>Hin-du giáo, Phật giáo; hệ số tự nhiên (số 0), căn bậc hai/ba.</td>
+                                        <td>Đền, chùa, tháp, tượng Phật.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 'b5',
+                title: 'Bài 5: Một số nền văn minh phương Tây (Hy Lạp - La Mã & Tây Âu Phục hưng)',
+                meta: '28 TN · 2 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div class="overflow-x-auto rounded-xl border border-[#E5DEC9]">
+                            <table class="w-full text-left border-collapse editorial-table text-xs sm:text-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Giai đoạn</th>
+                                        <th>Văn học &amp; Chữ viết</th>
+                                        <th>Nghệ thuật &amp; Kiến trúc</th>
+                                        <th>Khoa học, Tư tưởng &amp; Ý nghĩa</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-[#E5DEC9]/70">
+                                    <tr>
+                                        <td class="font-bold text-[#1B4353]">Hy Lạp – La Mã cổ đại</td>
+                                        <td>Bảng chữ cái Hy Lạp (24 chữ), La-tinh, số La Mã; sử thi I-li-át, Ô-đi-xê (Hô-me), kịch.</td>
+                                        <td>Đền Pác-te-nông, Đấu trường Cô-li-dê, Khải hoàn môn; Lực sĩ ném đĩa, Vệ Nữ thành Mi-lô.</td>
+                                        <td>Ta-lét, Pi-ta-go, Ơ-cơ-lít, Ác-si-mét; Hi-pô-crát; Hê-rô-đốt; triết học duy vật &amp; duy tâm; Ô-lim-pic; Cơ Đốc giáo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="font-bold text-amber-800">Tây Âu thời Phục hưng</td>
+                                        <td>Đan-tê, Pê-trác-ca, Bô-ca-xi-ô, Đôn Ki-hô-tê, Sếch-xpia (Hăm-lét, Rô-mê-ô &amp; Giu-li-ét).</td>
+                                        <td>Bắt đầu từ I-ta-li-a (TK XIV–XVI): Mô-na Li-sa, Tượng Đa-vít, Vương cung Thánh đường Thánh Phê-rô.</td>
+                                        <td>Cô-péc-ních (Nhật tâm), Bru-nô, Ga-li-lê-ô; cuộc đấu tranh công khai đầu tiên của tư sản chống phong kiến &amp; Giáo hội.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 'b6',
+                title: 'Các cuộc Cách mạng Công nghiệp thời kì cận đại',
+                meta: '15 TN · 0 Đúng/Sai',
+                content: `
+                    <div class="space-y-4 text-sm text-[#1A242B] leading-relaxed">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F7F4EE] p-4 rounded-xl border border-[#E5DEC9]">
+                                <h4 class="font-bold text-[#1B4353] mb-2">CM Công nghiệp lần thứ nhất (cuối TK XVIII - đầu XIX)</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#334155]">
+                                    <li>Khởi đầu ở nước <b>Anh</b>.</li>
+                                    <li>Máy kéo sợi Gien-ni (Giêm Ha-gri-vơ, 1764), máy dệt sức nước (Ét-mơn Các-rai, 1785).</li>
+                                    <li><b>Máy hơi nước (Giêm Oát, 1782)</b> — đặc trưng cơ bản là năng lượng hơi nước và cơ giới hóa.</li>
+                                    <li>Luyện kim (than cốc, sắt puddling, lò cao Bét-xơ-me).</li>
+                                    <li>GTVT: Đầu máy xe lửa hơi nước (1814), tàu thủy hơi nước (R. Phơn-tơn, 1807).</li>
+                                </ul>
+                            </div>
+                            <div class="bg-[#F7F4EE] p-4 rounded-xl border border-[#E5DEC9]">
+                                <h4 class="font-bold text-amber-800 mb-2">CM Công nghiệp lần thứ hai (cuối TK XIX - đầu XX)</h4>
+                                <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#334155]">
+                                    <li>Khởi đầu bằng các phát minh về <b>điện</b> (Pha-ra-đay, Ê-đi-xơn phát minh bóng đèn điện 1879, Te-xla).</li>
+                                    <li>Động cơ đốt trong (Lơ-noa, 1860), xe hơi (Các-Ben 1886, Hen-ri Pho).</li>
+                                    <li>Máy bay đầu tiên (anh em nhà Rai, 1903).</li>
+                                    <li><b>Điểm khác biệt:</b> Phát minh khoa học là cơ sở trực tiếp cho phát minh kĩ thuật.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="bg-[#F3EFE6] p-3.5 rounded-xl border border-[#E5DEC9] text-xs sm:text-sm text-[#334155]">
+                            <b>Ý nghĩa:</b> Thúc đẩy công nghiệp, nông nghiệp, GTVT; hình thành hai giai cấp cơ bản <b>tư sản và vô sản</b>; thúc đẩy giao lưu văn hóa toàn cầu. <i>Hạn chế:</i> ô nhiễm môi trường, bóc lột lao động phụ nữ và trẻ em, tranh giành thuộc địa.
+                        </div>
+                    </div>`
+            }
+        ];
+
+        // ============================================================
+        // 2. NGÂN HÀNG CÂU HỎI ĐẦY ĐỦ (99 TN + 21 Đ/S)
+        // ============================================================
+        // answer: index 0=A, 1=B, 2=C, 3=D
+        const MCQ_BANK = {
+            b1: [
+                { q: "Hiện thực lịch sử là gì?", opts: ["Là tất cả những gì diễn ra trong quá khứ.", "Là tất cả những gì diễn ra trong quá khứ của loài người.", "Là tất cả những gì diễn ra trong quá khứ mà con người nhận thức được.", "Là khoa học tìm hiểu về quá khứ."], ans: 1 },
+                { q: "Nhận thức lịch sử là gì?", opts: ["Là những mô tả của con người về quá khứ đã qua.", "Là những công trình nghiên cứu lịch sử.", "Là những hiểu biết của con người về quá khứ, được tái hiện hoặc trình bày theo những cách khác nhau.", "Là những lễ hội lịch sử văn hóa được phục dựng."], ans: 2 },
+                { q: "Ý nào sau đây phản ánh không đúng đối tượng nghiên cứu của Sử học?", opts: ["Quá khứ của toàn thể nhân loại.", "Quá khứ của một quốc gia hoặc khu vực trên thế giới.", "Quá khứ của một cá nhân hoặc một nhóm, một cộng đồng người.", "Những hiện tượng tự nhiên xảy ra trong quá khứ."], ans: 3 },
+                { q: "So với hiện thực lịch sử, nhận thức lịch sử có đặc điểm gì?", opts: ["Nhận thức lịch sử luôn phản ánh đúng hiện thực lịch sử.", "Nhận thức lịch sử không thể tái hiện đầy đủ hiện thực lịch sử.", "Nhận thức lịch sử thường lạc hậu hơn hiện thực lịch sử.", "Nhận thức lịch sử độc lập, khách quan với hiện thực lịch sử."], ans: 1 },
+                { q: "Khái niệm nào là đúng về Sử học?", opts: ["Sử học là khoa học nghiên cứu về hoạt động của con người.", "Sử học là khoa học nghiên cứu về văn hóa của con người.", "Sử học là khoa học nghiên cứu về quá khứ của con người.", "Sử học là khoa học nghiên cứu về tiến hóa của con người."], ans: 2 },
+                { q: "Đối tượng nghiên cứu của Sử học là", opts: ["quá trình phát triển của loài người.", "những hoạt động của loài người.", "quá trình tiến hóa của loài người.", "toàn bộ quá khứ của loài người."], ans: 3 },
+                { q: "Nội dung nào sau đây không đúng về khái niệm lịch sử?", opts: ["Những gì đã diễn ra trong quá khứ của xã hội loài người.", "Những nhận thức, hiểu biết của con người về quá khứ.", "Khoa học nghiên cứu về sự tương tác của con người với xã hội.", "Sự tưởng tượng của con người về xã hội tương lai."], ans: 3 },
+                { q: "Nội dung nào sau đây phản ánh đúng hiện thực lịch sử?", opts: ["Những nhận thức và hiểu biết của con người về quá khứ.", "Những câu chuyện kể hoặc tác phẩm ghi chép về lịch sử.", "Ngành khoa học nghiên cứu về quá khứ của con người.", "Những sự kiện xảy ra trong quá khứ, tồn tại khách quan."], ans: 3 },
+                { q: "Nội dung nào sau đây không phản ánh đúng đặc điểm của hiện thực lịch sử?", opts: ["Có trước lịch sử được con người nhận thức.", "Không phụ thuộc vào ý muốn của con người.", "Có tính duy nhất và không thể thay đổi được.", "Được trình bày theo nhiều cách khác nhau."], ans: 3 },
+                { q: "Nội dung nào sau đây phản ánh đúng đặc điểm của nhận thức lịch sử?", opts: ["Nhận thức lịch sử luôn phản ánh đúng hiện thực lịch sử.", "Nhận thức lịch sử không thể tái hiện đầy đủ hiện thực lịch sử.", "Nhận thức lịch sử thường lạc hậu hơn hiện thực lịch sử.", "Nhận thức lịch sử độc lập, khách quan với hiện thực lịch sử."], ans: 1 }
+            ],
+            b2: [
+                { q: "Nội dung nào sau đây phản ánh đúng và đầy đủ về đối tượng nghiên cứu của Sử học?", opts: ["Chỉ nghiên cứu về những hoạt động của con người trên lĩnh vực chính trị và quân sự.", "Gồm toàn bộ những hoạt động của con người đã diễn ra từ thời cổ đại đến hiện đại.", "Gồm toàn bộ những hoạt động của con người trong quá khứ, diễn ra trên mọi lĩnh vực.", "Nghiên cứu về những hoạt động của con người từ khi xuất hiện chữ viết đến ngày nay."], ans: 2 },
+                { q: "Một trong những chức năng cơ bản của Sử học là gì?", opts: ["Cung cấp đầy đủ tri thức khoa học đã được nghiên cứu để nêu gương.", "Khôi phục hiện thực lịch sử chính xác dựa trên nguồn sử liệu tin cậy.", "Dựng lại biến cố lịch sử dựa vào những hiểu biết của nhà nghiên cứu.", "Khôi phục hiện thực lịch sử dựa trên quan điểm của nhà nghiên cứu."], ans: 1 },
+                { q: "Ý nào sau đây là một trong những nhiệm vụ cơ bản của Sử học?", opts: ["Sân khấu hóa tác phẩm sử học.", "Sưu tầm tư liệu truyền khẩu.", "Thành lập cơ quan chép sử.", "Giáo dục và nêu gương."], ans: 3 },
+                { q: "Những hiểu biết của con người về các lĩnh vực liên quan đến lịch sử, thông qua quá trình học tập, khám phá, nghiên cứu và trải nghiệm được gọi là", opts: ["tiến trình lịch sử.", "phương pháp lịch sử.", "tri thức lịch sử.", "hiện thực lịch sử."], ans: 2 },
+                { q: "Nội dung nào sau đây phản ánh không đúng sự cần thiết phải học tập lịch sử suốt đời?", opts: ["Giúp các dân tộc xóa bỏ hết mọi áp bức và sự bất công trong xã hội.", "Tìm hiểu lịch sử giúp mỗi người mở rộng hiểu biết và đúc kết bài học.", "Đem lại cho mỗi người cơ hội mới trong cuộc sống và nghề nghiệp.", "Tri thức lịch sử rộng lớn và đa dạng, nên cần cập nhật thường xuyên."], ans: 0 },
+                { q: "Để khôi phục lại hiện thực lịch sử về các trận đánh trên sông Bạch Đằng (năm 938, 981 và 1288), các nhà sử học chủ yếu sử dụng thành quả của những ngành khoa học nào sau đây?", opts: ["Tự nhiên và công nghệ.", "Trái đất.", "Xã hội và nhân văn.", "Môi trường."], ans: 2 },
+                { q: "Lịch sử cung cấp cho con người những thông tin hữu ích nào sau đây?", opts: ["Quá khứ của chính con người và xã hội loài người.", "Quá trình phát triển và tiến bộ của xã hội loài người.", "Quá trình tiến hóa của con người trong lịch sử.", "Quá trình lao động sản xuất và tiến hóa xã hội."], ans: 0 },
+                { q: "Nội dung nào không phải là tác dụng trong việc khám phá và nghiên cứu lịch sử?", opts: ["Hiểu biết được những thành tựu và văn minh nhân loại.", "Hiểu biết được những kinh nghiệm quý báu từ lịch sử.", "Rút ra những bài học có giá trị từ lịch sử.", "Tạo ra một kho tàng tri thức cho nhân loại."], ans: 3 },
+                { q: "Tri thức lịch sử không phản ánh vai trò nào sau đây?", opts: ["Góp phần bảo tồn và phát huy những giá trị lịch sử.", "Trang bị những hiểu biết sâu sắc hơn về quá khứ.", "Là cơ sở để các cộng đồng cùng chung sống.", "Đặt nền móng cho phát minh về khoa học công nghệ."], ans: 3 },
+                { q: "Nội dung nào sau đây không phải là lí do cần học tập lịch sử suốt đời?", opts: ["Cần vận dụng tri thức lịch sử vào cuộc sống.", "Cần bỏ qua quá khứ để hướng tới tương lai.", "Lịch sử còn nhiều bí ẩn cần khám phá.", "Giúp chúng ta chung sống với thế giới."], ans: 1 },
+                { q: "Nhận định nào sau đây phản ánh không đúng khi nói đến sự cần thiết của việc học tập, khám phá lịch sử suốt đời?", opts: ["Tri thức lịch sử luôn biến đổi và phát triển không ngừng.", "Tri thức lịch sử gắn liền với sự xuất hiện nguồn sử liệu mới.", "Nhận thức về lịch sử mang lại những cơ hội nghề nghiệp mới.", "Nhận thức lịch sử phụ thuộc vào nội dung nghiên cứu."], ans: 3 },
+                { q: "Nội dung nào sau đây không phản ánh ý nghĩa của tri thức lịch sử?", opts: ["Giúp con người nhận thức sâu về nguồn cội.", "Giúp con người rút ra kinh nghiệm từ quá khứ.", "Giúp con người có thể thay đổi được quá khứ.", "Giúp con người có thể dự báo được tương lai."], ans: 2 }
+            ],
+            b3: [
+                { q: "Sử học có mối quan hệ như thế nào với di sản văn hóa?", opts: ["Bảo tồn và phát huy giá trị các di sản.", "Bảo tồn và khôi phục các di sản.", "Bảo vệ và lưu giữ các di sản.", "Bảo vệ, khôi phục các di sản."], ans: 0 },
+                { q: "Di tích Chùa Thiên Mụ là di sản văn hóa nào dưới đây?", opts: ["Di sản văn hóa phi vật thể.", "Di sản thiên nhiên.", "Di sản văn hóa vật thể.", "Di sản ẩm thực."], ans: 2 },
+                { q: "Hát Xoan là di sản văn hóa nào dưới đây?", opts: ["Di sản văn hóa vật thể.", "Di sản thiên nhiên.", "Di sản văn hóa phi vật thể.", "Di sản ẩm thực."], ans: 2 },
+                { q: "Trong bảo tồn và phát huy giá trị của di sản, yêu cầu quan trọng nhất đặt ra là gì?", opts: ["Đáp ứng yêu cầu quảng bá hình ảnh về đất nước, con người Việt Nam.", "Phải đảm bảo giá trị lịch sử, văn hóa, khoa học vì sự phát triển bền vững.", "Phục vụ nhu cầu phát triển kinh tế - xã hội.", "Phải đảm bảo giá trị thẩm mĩ của di sản."], ans: 1 },
+                { q: "Việc Sử học cung cấp những thông tin có giá trị và độ tin cậy liên quan đến di sản văn hóa, di sản thiên nhiên có vai trò gì?", opts: ["Là cơ sở cho công tác bảo tồn và phát huy giá trị của di sản.", "Định hướng cho việc xây dựng lại di sản.", "Là nền tảng quyết định cho việc quản lí di sản ở các cấp.", "Là cơ sở cho việc đào tạo hướng dẫn viên."], ans: 0 },
+                { q: "Giá trị lịch sử của di sản được giữ gìn thông qua việc", opts: ["kiểm kê định kì.", "bảo tồn.", "xây dựng, khai thác.", "trùng tu, làm mới."], ans: 1 },
+                { q: "Trong việc phát triển du lịch, yếu tố nào sau đây có vai trò đặc biệt quan trọng?", opts: ["Những giá trị về lịch sử, văn hóa truyền thống.", "Kết quả hoạt động trong quá khứ của ngành du lịch.", "Hoạt động sản xuất của các nhà máy, xí nghiệp.", "Sự đổi mới, xây dựng lại các công trình di sản."], ans: 0 },
+                { q: "Sự phát triển của du lịch sẽ góp phần", opts: ["định hướng sự phát triển của Sử học trong tương lai.", "xác định chức năng, nhiệm vụ của khoa học lịch sử.", "cung cấp bài học kinh nghiệm cho các nhà sử học.", "quảng bá lịch sử, văn hóa cộng đồng ra bên ngoài."], ans: 3 },
+                { q: "Các địa danh: Phố cổ Hà Nội, Cố đô Hoa Lư (Ninh Bình), Cố đô Huế, Phố cổ Hội An (Quảng Nam), Vịnh Hạ Long (Quảng Ninh)... có điểm chung gì?", opts: ["Có nhiều địa điểm giải trí.", "Có cảnh quan hiện đại, đặc sắc.", "Có dân số đông, thuận lợi cho hoạt động kinh tế và du lịch.", "Có sức hấp dẫn của các yếu tố về lịch sử, văn hóa, cảnh quan."], ans: 3 },
+                { q: "Yếu tố hàng đầu để thúc đẩy sự phát triển du lịch là gì?", opts: ["Sức hấp dẫn của các điểm đến - địa danh.", "Các địa điểm phải có dân cư đông đúc.", "Phải có nhiều địa điểm vui chơi, giải trí.", "Có hướng dẫn viên du lịch cho mọi người."], ans: 0 },
+                { q: "Điều cốt lõi trong hoạt động bảo tồn di sản là phải đảm bảo tính", opts: ["kế thừa.", "nguyên trạng.", "tái tạo.", "nhân tạo."], ans: 1 },
+                { q: "Tổ chức quốc tế nào sau đây ghi danh, công nhận các danh mục di sản văn hóa thế giới?", opts: ["ASEAN.", "NATO.", "UNESCO.", "WTO."], ans: 2 },
+                { q: "Ngành nào sau đây đã góp phần thúc đẩy việc bảo vệ di sản văn hóa, di tích lịch sử của các quốc gia?", opts: ["Du lịch.", "Kiến trúc.", "Kinh tế.", "Dịch vụ."], ans: 0 },
+                { q: "Di sản văn hóa được bảo tồn và phát huy giá trị của mình sẽ góp phần phát triển", opts: ["kinh tế - chính trị.", "kinh tế - văn hóa.", "kinh tế - xã hội.", "chính trị - xã hội."], ans: 2 },
+                { q: "Nội dung nào sau đây không phải là vai trò của du lịch trong việc bảo tồn di tích lịch sử và văn hóa?", opts: ["Đề xuất giải pháp bảo tồn và phát triển.", "Quảng bá lịch sử, văn hóa cộng đồng.", "Kết nối, nâng cao vị thế của ngành du lịch, lịch sử.", "Góp phần ổn định an ninh chính trị của quốc gia."], ans: 3 },
+                { q: "Một trong những cơ sở khoa học để bảo tồn và phát huy giá trị di sản là", opts: ["giá trị lịch sử, văn hóa.", "giá trị kinh tế, thương mại.", "giá trị kinh tế - xã hội.", "giá trị lịch sử, địa lí."], ans: 0 },
+                { q: "Nội dung nào sau đây không phải là vai trò của Sử học với việc bảo tồn phát huy giá trị di sản văn hóa, thiên nhiên?", opts: ["Nghiên cứu hình thành, phát triển của di sản.", "Xác định vị trí, vai trò, ý nghĩa của di sản.", "Cung cấp thông tin phục vụ bảo tồn, phát huy di sản.", "Hoạch định chiến lược bảo tồn, phát huy di sản."], ans: 3 },
+                { q: "Căn cứ vào yếu tố nào để đề ra chính sách, biện pháp phù hợp trong việc bảo vệ, bảo tồn và phát huy giá trị của di sản?", opts: ["Yếu tố địa lí.", "Yếu tố tự nhiên.", "Phân loại di sản.", "Giá trị di sản."], ans: 2 },
+                { q: "Điểm giống nhau cơ bản của di sản văn hóa vật thể và di sản văn hóa phi vật thể là", opts: ["sản phẩm vật chất, tinh thần có giá trị lịch sử, văn hóa, khoa học.", "sản phẩm vật chất có giá trị lịch sử, văn hóa, khoa học.", "sản phẩm tinh thần có giá trị lịch sử, văn hóa, khoa học.", "gắn với cộng đồng hoặc cá nhân có giá trị lịch sử, văn hóa, khoa học."], ans: 0 },
+                { q: "Hiện nay, giải pháp cấp bách hàng đầu trong việc bảo tồn và phát huy giá trị di sản văn hóa là gì?", opts: ["Tuyên truyền, giáo dục ý thức bảo tồn di sản.", "Tăng cường đầu tư cơ sở vật chất hiện đại.", "Tăng cường các biện pháp bảo vệ di sản.", "Xử lý nghiêm về vi phạm các giá trị di sản."], ans: 0 }
+            ],
+            b4: [
+                { q: "Ý nào sau đây phản ánh đúng khái niệm văn minh?", opts: ["Văn minh là tổng thể những giá trị vật chất và tinh thần do con người sáng tạo ra trong quá trình lịch sử.", "Văn minh là tổng thể những giá trị vật chất và tinh thần gắn liền với lịch sử loài người.", "Văn minh là tổng thể những giá trị vật chất và tinh thần do con người sáng tạo ra từ khi con người xuất hiện trên trái đất.", "Văn minh là trạng thái tiến bộ cả về giá trị vật chất và tinh thần của xã hội loài người."], ans: 3 },
+                { q: "Những yếu tố cơ bản nào có thể giúp xác định một nền văn hóa bước sang thời kì văn minh?", opts: ["Có chữ viết, nhà nước ra đời.", "Có con người xuất hiện.", "Có công cụ lao động bằng sắt xuất hiện.", "Xây dựng các công trình kiến trúc."], ans: 0 },
+                { q: "Văn hóa và văn minh đều là những giá trị", opts: ["vật chất và tinh thần do con người sáng tạo ra kể từ khi có chữ viết và nhà nước.", "vật chất và tinh thần do con người sáng tạo ra trong tiến trình lịch sử.", "vật chất và tinh thần do con người sáng tạo ra trong giai đoạn phát triển thấp của xã hội.", "giá trị tinh thần do con người sáng tạo ra từ khi con người xuất hiện đến nay."], ans: 1 },
+                { q: "Một trong những ý nghĩa của chữ viết Ai Cập thời kì cổ đại là", opts: ["phản ánh trình độ tư duy cao của cư dân Ai Cập.", "cơ sở của chữ tượng hình sau này.", "cơ sở để cư dân Ai Cập giỏi về hình học.", "biểu hiện cao của tính chuyên chế."], ans: 0 },
+                { q: "Thành tựu về lĩnh vực nào sau đây của văn minh Ai Cập thời kì cổ đại đã được ứng dụng hiệu quả trong việc xây dựng Kim tự tháp?", opts: ["Tôn giáo, tín ngưỡng.", "Toán học.", "Kĩ thuật ướp xác.", "Chữ viết."], ans: 1 },
+                { q: "Nội dung nào sau đây phản ánh đúng ý nghĩa của Nho giáo?", opts: ["Là đóng góp lớn của nhân dân Trung Hoa đối với văn minh phương Tây.", "Là cơ sở lí luận và tư tưởng của chế độ quân chủ ở Trung Hoa.", "Thể hiện trình độ tư duy cao, lưu giữ thông tin lớn.", "Cơ sở cho sự phát triển của khoa học kĩ thuật hiện đại."], ans: 1 },
+                { q: "Phát minh về kĩ thuật nào sau đây của người Trung Hoa có ảnh hưởng lớn đến sự phát triển của ngành hàng hải?", opts: ["La bàn.", "Thuốc súng.", "Kĩ thuật in.", "Làm giấy."], ans: 0 },
+                { q: "Lĩnh vực nào sau đây của nền văn minh Ấn Độ thời kì cổ - trung đại có ảnh hưởng lớn đến Việt Nam?", opts: ["Y học.", "Văn học.", "Kiến trúc, điêu khắc.", "Sử học."], ans: 2 },
+                { q: "Một trong những ý nghĩa của các công trình kiến trúc và điêu khắc của nền văn minh Ấn Độ thời kì cổ - trung đại là", opts: ["thể hiện sự ảnh hưởng của tôn giáo đến nghệ thuật.", "có ảnh hưởng lớn đến văn minh thời Phục hưng.", "phản ánh Hin-đu giáo là tư tưởng chính thống của Ấn Độ.", "phản ánh tư tưởng độc tôn của Phật giáo."], ans: 0 },
+                { q: "Đặc điểm chung của nền văn minh Ai Cập, Ấn Độ và Trung Hoa thời kì cổ - trung đại là gì?", opts: ["Theo chế độ quân chủ chuyên chế.", "Hình thành gắn với các dòng sông lớn.", "Xây dựng được nhiều kim tự tháp.", "Xây dựng được các Vạn lí trường thành."], ans: 1 },
+                { q: "Một trong những thành tựu về văn minh Ai Cập, Ấn Độ và Trung Hoa cổ - trung đại là", opts: ["sáng tạo ra chữ viết của riêng mình.", "phát minh ra thuốc súng và chữ số 0.", "kĩ thuật ướp xác và xây dựng kim tự tháp.", "xây dựng được lăng Ta-giơ-ma-han."], ans: 0 },
+                { q: "Những nền văn minh nào ở phương Đông vào thời cổ đại vẫn tiếp tục phát triển thời kỳ trung đại?", opts: ["Văn minh May-a và văn minh In-ca.", "Văn minh Ấn Độ và văn minh Trung Hoa.", "Văn minh Hy Lạp và văn minh La Mã.", "Văn minh A-dơ-tếch và văn minh In-ca."], ans: 1 },
+                { q: "Những chủ nhân đầu tiên xây dựng nền văn minh Trung Hoa cổ đại là", opts: ["người Hoa - Hạ.", "người Việt.", "người Đra-vi-đa.", "người Mãn."], ans: 0 },
+                { q: "Vì sao các nền văn minh ở phương Đông ra đời sớm, khoảng nửa sau thiên niên kỉ thứ IV TCN?", opts: ["Vì phương Đông là nơi phát sinh nguồn gốc loài người.", "Có khí hậu nhiệt đới gió mùa, thích hợp trồng cây lúa nước.", "Có đường bờ biển dài, thuận lợi để buôn bán đường biển phát triển.", "Đất đai màu mỡ, phì nhiêu, thuận lợi để phát triển nông nghiệp."], ans: 3 }
+            ],
+            b5: [
+                { q: "Hệ chữ cái La-tinh là thành tựu của", opts: ["cư dân Hy Lạp cổ đại.", "cư dân La Mã cổ đại.", "cư dân Ấn Độ cổ đại.", "cư dân Trung Quốc cổ đại."], ans: 1 },
+                { q: "Logo của tổ chức UNESCO được lấy cảm hứng từ công trình kiến trúc nổi tiếng nào?", opts: ["Đền Pác-tê-nông.", "Kim tự tháp Ai Cập.", "Vườn treo Ba-bi-lon.", "Tượng nữ thần tự do."], ans: 0 },
+                { q: "“Hãy cho tôi một điểm tựa tôi sẽ nhấc bổng Trái Đất lên”, là câu nói của ai?", opts: ["Ác-si-mét.", "Ta-lét.", "Tu-xi-đít.", "A-ri-xtốt."], ans: 0 },
+                { q: "Chữ Quốc ngữ ở Việt Nam hiện nay đã sử dụng các kí tự thuộc hệ thống chữ viết nào?", opts: ["Chữ Hán.", "Chữ Phạn.", "Chữ hình nêm.", "Chữ La-tinh."], ans: 3 },
+                { q: "Người Hy Lạp và người La Mã sáng tạo ra loại lịch nào?", opts: ["Âm lịch.", "Dương lịch.", "Phật lịch.", "Lịch vạn sự."], ans: 1 },
+                { q: "Hai bộ sử thi nổi tiếng của cư dân Hy Lạp cổ đại là", opts: ["I-li-át và Ô-đi-xê.", "Đăm săn và Gin-ga-mét.", "Ra-ma-ya-na và Ma-ha-bha-ra-ta.", "Ram-ma Khiên và Riêm-kê."], ans: 0 },
+                { q: "Những đại diện tiêu biểu của trường phái triết học duy vật ở Hy Lạp và La Mã thời cổ đại là", opts: ["Ta-lét; Hê-ra-clít,…", "A-rít-xtốt; Xô-crat,…", "Pờ-la-tông; Ta-lét,…", "Hê-ra-clít; Xô-crat,…"], ans: 0 },
+                { q: "Về lịch pháp và thiên văn học, cư dân Hy Lạp và La Mã cổ đại đã biết làm lịch dựa theo sự chuyển động của", opts: ["Trái đất quanh Mặt Trăng.", "Mặt Trăng quanh Mặt Trời.", "Mặt Trời quanh Trái Đất.", "Trái Đất quanh Mặt Trời."], ans: 3 },
+                { q: "Công trình kiến trúc nào sau đây không phải là thành tựu của cư dân Hy Lạp và La Mã cổ đại?", opts: ["Đền Pác-tê-nông.", "Đấu trường Cô-li-dê.", "Lăng Ta-giơ Ma-han.", "Khải hoàn môn."], ans: 2 },
+                { q: "Đại hội thể thao nổi tiếng ở Hy Lạp cổ đại là", opts: ["Ôlimpic.", "World cup.", "Asian Games.", "Copa America."], ans: 0 },
+                { q: "Trong Đại hội thể thao Olimpic ở Hy Lạp cổ đại, những người chiến thắng sẽ nhận được phần thưởng là “vòng nguyệt quế” được tết từ cành và lá của loại cây nào?", opts: ["Cây nguyệt quế.", "Cây nho.", "Cây ô-liu.", "Cây thường xuân."], ans: 2 },
+                { q: "Lĩnh vực nổi bật của khoa học thời Phục hưng là gì?", opts: ["Thiên văn học.", "Vật lí học.", "Khảo cổ học.", "Sinh vật học."], ans: 0 },
+                { q: "Phong trào văn hóa Phục hưng là cuộc đấu tranh công khai của giai cấp tư sản chống lại chế độ phong kiến trên lĩnh vực nào?", opts: ["Văn hóa, tư tưởng.", "Giáo dục.", "Quân sự.", "Kinh tế."], ans: 0 },
+                { q: "Phong trào văn hóa Phục hưng lên án trực tiếp đối tượng nào?", opts: ["Giai cấp tư sản.", "Nông dân và thợ thủ công.", "Giáo hội Thiên chúa giáo.", "Quý tộc tư sản hóa."], ans: 2 },
+                { q: "Trào lưu tư tưởng nổi bật ở Tây Âu thời Phục hưng là", opts: ["chủ nghĩa nhân văn.", "chủ nghĩa hiện thực.", "chủ nghĩa lãng mạn.", "chủ nghĩa dân tộc cực đoan."], ans: 0 },
+                { q: "Phong trào văn hóa Phục hưng diễn ra đầu tiên tại thành phố nào?", opts: ["Phờ-lo-ren (I-ta-li-a).", "Rô-ma (I-ta-li-a).", "Mi-lan (I-ta-li-a).", "Vơ-ni-dơ (I-ta-li-a)."], ans: 0 },
+                { q: "Các nhà văn hóa Phục hưng đã tiếp thu và muốn khôi phục lại những giá trị của nền văn minh nào?", opts: ["Văn minh Ai Cập cổ đại.", "Văn minh Trung Quốc cổ - trung đại.", "Văn minh Lưỡng Hà cổ đại.", "Văn minh Hy Lạp - La Mã cổ đại."], ans: 3 },
+                { q: "Văn minh thời Phục hưng đề cao điều gì?", opts: ["Giáo lí của Thiên Chúa giáo.", "Uy quyền và tính chuyên chế của các vị vua.", "Giá trị con người và quyền tự do cá nhân.", "Vai trò quan trọng của Giáo hội Thiên Chúa."], ans: 2 },
+                { q: "Nền văn hóa cổ đại Hy Lạp và La Mã hình thành và phát triển không dựa trên cơ sở nào sau đây?", opts: ["Nghề nông trồng lúa nước.", "Nền sản xuất thủ công nghiệp phát triển cao.", "Hoạt động thương mại rất phát đạt.", "Thể chế dân chủ tiến bộ."], ans: 0 },
+                { q: "Nội dung nào dưới đây phản ánh đúng nhất ý nghĩa to lớn những cống hiến về khoa học, kĩ thuật của người Hy Lạp – La Mã cổ đại?", opts: ["Đặt nền tảng cho sự phát triển mạnh mẽ của các ngành khoa học, kĩ thuật của thế giới sau này.", "Là cơ sở để các nhà khoa học có tên tuổi phát huy tài năng của mình cống hiến cho nhân loại.", "Từ đây những hiểu biết có từ hàng ngàn năm trước mới thực sự trở thành ngành khoa học.", "Mở ra những hiểu biết mới về tri thức mà trước đây con người chưa biết hoặc còn mơ hồ."], ans: 0 },
+                { q: "Hai nền văn minh cổ đại phương Đông và văn minh cổ đại phương Tây đều", opts: ["đạt được nhiều thành tựu rực rỡ trên nhiều lĩnh vực và có độ chính xác cao.", "đạt được nhiều thành tựu và để lại những giá trị lớn cho nền văn minh nhân loại.", "thể hiện sự sáng tạo của con người trong lĩnh vực toán học là vốn quý nhất.", "bắt nguồn từ những lưu vực sông lớn với nghề nông nghiệp là chủ yếu."], ans: 1 },
+                { q: "Phong trào Văn hóa Phục hưng có tác dụng đích thực gì đối với châu Âu thời hậu kỳ Trung đại?", opts: ["Cổ vũ và mở đường cho văn minh Tây Âu phát triển cao hơn sau này.", "Cổ vũ và mở đường cho văn hóa phương Tây phát triển cao hơn sau này.", "Cổ vũ và mở đường cho văn hóa I-ta-li-a phát triển mạnh mẽ.", "Cổ vũ và mở đường cho văn hóa Đức phát triển cao hơn."], ans: 0 },
+                { q: "Vì sao phong trào Văn hóa Phục hưng được đánh giá là một “Cuộc cách mạng tiến bộ vĩ đại”?", opts: ["Là cuộc đấu tranh công khai đầu tiên giai cấp tư sản chống thế lực phong kiến suy tàn.", "Mở ra những vùng đất mới, con đường mới và những dân tộc mới.", "Thị trường thế giới được mở rộng, thúc đẩy hàng hải quốc tế phát triển.", "Thúc đẩy quá trình khủng hoảng, tan rã của chủ nghĩa tư bản ở châu Âu."], ans: 0 },
+                { q: "Nội dung nào lí giải không đúng nguyên nhân khiến Italia trở thành quê hương của phong trào văn hóa Phục hưng?", opts: ["Italia là quê hương của nền văn minh Rô-ma cổ đại do đó còn lưu giữ được nhiều di sản văn hóa.", "Sự phát triển về kinh tế ở Italia đã tạo điều kiện vật chất cho những tiến bộ của tri thức và nghệ thuật.", "Tại một số thành thị của Italia, giai cấp tư sản nắm chính quyền và tích cực ủng hộ cuộc đấu tranh chống Giáo hội Cơ Đốc.", "Italia là nơi giao thoa của các nền văn hóa Đông - Tây, có điều kiện tiếp thu những trào lưu văn hóa mới."], ans: 3 },
+                { q: "Phong trào văn hóa Phục hưng được đánh giá là", opts: ["một cuộc cách mạng trên lĩnh vực văn hóa, tư tưởng của tầng lớp quý tộc và tăng lữ.", "cuộc đấu tranh trên lĩnh vực văn hóa, tư tưởng của tầng lớp quý tộc chống lại giai cấp tư sản đang lên.", "bước tiến kì diệu của văn minh phương Tây sau gần một ngàn năm chìm đắm trong “đêm trường trung cổ”.", "cuộc cách mạng văn hóa, có ý nghĩa mở đường cho sự phát triển của văn minh phương Đông ở những thế kỉ sau đó."], ans: 2 },
+                { q: "Nội dung nào dưới đây không phản ánh đúng điểm khác biệt về cơ sở hình thành văn minh Hy Lạp – La Mã cổ đại so với nền văn minh cổ đại phương Đông?", opts: ["Cư dân của các quốc gia cổ tập trung ven lưu vực các con sông lớn.", "Cư dân các quốc gia cổ tập trung trên các bán đảo thuộc Nam Âu.", "Ngành kinh tế chủ đạo của cư dân cổ là thủ công nghiệp và thương nghiệp.", "Cư dân cổ xây dựng nên các nhà nước đầu tiên theo thể chế cộng hòa dân chủ chủ nô."], ans: 0 },
+                { q: "Tại sao nền sản xuất nông nghiệp ở phương Tây cổ đại không thể phát triển được như ở phương Đông cổ đại?", opts: ["Các quốc gia cổ đại phương Tây hình thành ở ven Địa Trung Hải.", "Phần lớn lãnh thổ là núi và cao nguyên, đất đai khô rắn, rất khó canh tác.", "Khí hậu ở đây khắc nghiệt không thuận lợi cho sản xuất nông nghiệp.", "Sản xuất nông nghiệp không đem lại nguồn lợi lớn bằng thủ công nghiệp và buôn bán."], ans: 1 },
+                { q: "So với nền văn hóa cổ đại phương Đông thì nền văn hóa cổ đại phương Tây được đánh giá là", opts: ["có nhiều nhà khoa học lớn và có nhiều lĩnh vực được nghiên cứu hơn.", "tất cả các lĩnh vực văn hóa đều đạt trình độ hoàn hảo và có giá trị cao.", "hình thành muộn hơn nhưng có tính chính xác và hiểu biết cao hơn.", "đều hình thành cùng thời gian nhưng văn hóa phương Đông phát triển cao hơn."], ans: 2 }
+            ],
+            b6: [
+                { q: "Cuộc cách mạng công nghiệp lần thứ nhất diễn ra vào giữa thế kỉ XVIII, khởi đầu ở nước", opts: ["Anh.", "Mĩ.", "Đức.", "Pháp."], ans: 0 },
+                { q: "Sự ra đời của máy hơi nước cuối thế kỉ XVIII gắn liền với công lao to lớn của", opts: ["Giêm Oát.", "Giôn Ba-bơ.", "Xti-phen-xơn.", "Các-ben."], ans: 0 },
+                { q: "Nội dung nào sau đây phản ánh thành tựu của cuộc cách mạng công nghiệp lần thứ nhất trong lĩnh vực giao thông vận tải?", opts: ["Xuất hiện lò luyện quặng theo phương pháp mới.", "Sự ra đời và hoàn thiện của động cơ đốt trong.", "Sự phát triển mạnh của ô tô và ngành hàng không.", "Sự xuất hiện của tàu thủy chạy bằng hơi nước."], ans: 3 },
+                { q: "Nội dung nào sau đây phản ánh thành tựu của cuộc cách mạng công nghiệp lần thứ nhất trong lĩnh vực luyện kim?", opts: ["Xuất hiện lò luyện quặng theo phương pháp mới.", "Sự ra đời và hoàn thiện của động cơ hơi nước.", "Sự phát triển mạnh của ô tô và ngành hàng không.", "Sự xuất hiện của chiếc đầu máy xe lửa đầu tiên."], ans: 0 },
+                { q: "Đặc trưng cơ bản của cuộc cách mạng công nghiệp cuối thế kỉ XVIII – đầu thế kỉ XIX là", opts: ["ứng dụng điện tử và công nghệ thông tin để tự động hóa sản xuất.", "sử dụng điện năng với sự ra đời của dây chuyền sản xuất hàng loạt.", "sử dụng năng lượng hơi nước và cơ giới hóa quá trình sản xuất.", "quy trình sản xuất được tối ưu hóa trên nền tảng công nghệ số."], ans: 2 },
+                { q: "Nhận xét nào sau đây là đúng về cuộc cách mạng công nghiệp lần thứ nhất từ nửa sau thế kỉ XVIII?", opts: ["Đánh dấu bước chuyển của nhân loại từ văn minh nông nghiệp sang văn minh công nghiệp.", "Những phát minh về khoa học đã tạo tiền đề trực tiếp dẫn đến những phát minh về kĩ thuật.", "Sự xuất hiện của sản xuất hàng loạt theo dây chuyền và tiêu chuẩn hóa các loại hàng hóa.", "Tự động hóa cao độ trong sản xuất hàng hóa bằng cách sử dụng rộng rãi máy tính điện tử."], ans: 0 },
+                { q: "Cuộc cách mạng công nghiệp lần thứ hai được tiến hành trong khoảng thời gian nào sau đây?", opts: ["Cuối thế kỉ XX đầu thế kỉ XXI.", "Cuối thế kỉ XIX đầu thế kỉ XX.", "Cuối thế kỉ XVII đầu thế kỉ XVIII.", "Cuối thế kỉ XVIII đầu thế kỉ XIX."], ans: 1 },
+                { q: "Nội dung nào sau đây phản ánh thành tựu của cuộc cách mạng công nghiệp lần thứ hai trong lĩnh vực giao thông vận tải?", opts: ["Xuất hiện lò luyện quặng theo phương pháp mới.", "Sự ra đời và hoàn thiện của sản xuất dây chuyền.", "Sự phát triển mạnh của ô tô và ngành hàng không.", "Sự xuất hiện của tàu thủy chạy bằng hơi nước."], ans: 2 },
+                { q: "Trong cuộc cách mạng công nghiệp lần thứ hai, Thô-mát Ê-đi-xơn đã phát minh ra", opts: ["bóng đèn điện.", "động cơ hơi nước.", "máy tính điện tử.", "linh kiện bán dẫn."], ans: 0 },
+                { q: "Những phát minh về điện trong cuộc cách mạng công nghiệp lần thứ hai đã", opts: ["tạo cơ sở trực tiếp cho sự ra đời của công nghiệp chế tạo ô tô và máy bay.", "mở ra khả năng ứng dụng nguồn năng lượng mới vào cuộc sống và sản xuất.", "thúc đẩy mạnh mẽ quá trình khu vực hóa và toàn cầu hóa nền kinh tế thế giới.", "đưa nhân loại bước sang một nền văn minh mới: văn minh hậu công nghiệp."], ans: 1 },
+                { q: "Nội dung nào sau đây là điểm khác biệt của cuộc cách mạng công nghiệp lần thứ hai so với cuộc cách mạng công nghiệp lần thứ nhất?", opts: ["Các phát minh máy móc đều dựa trên sự cải tiến công cụ sẵn có.", "Tự động hóa cao độ bằng cách sử dụng rộng rãi máy tính điện tử.", "Những phát minh khoa học là cơ sở cho những phát minh kĩ thuật.", "Mở rộng cao độ phạm vi, khả năng khám phá, chinh phục vũ trụ."], ans: 2 },
+                { q: "Nội dung nào sau đây không phản ánh đúng ý nghĩa của các cuộc cách mạng công nghiệp thời kì cận đại?", opts: ["Thúc đẩy sự phát triển của lực lượng sản xuất.", "Nhiều trung tâm công nghiệp mới hình thành.", "Thúc đẩy chuyển biến mạnh mẽ trong nông nghiệp.", "Giải quyết triệt để mâu thuẫn trong xã hội tư bản."], ans: 3 },
+                { q: "Cách mạng công nghiệp thời kì cận đại đã dẫn đến sự hình thành hai giai cấp", opts: ["tư sản và vô sản.", "tư sản và tiểu tư sản.", "nông dân và công nhân.", "nông dân và địa chủ."], ans: 0 },
+                { q: "Một trong những ý nghĩa của các cuộc cách mạng công nghiệp thời kì cận đại đối với kinh tế là", opts: ["thúc đẩy sự tăng trưởng của công nghiệp.", "hình thành hai giai cấp tư sản và vô sản.", "hình thành lối sống, tác phong công nghiệp.", "thúc đẩy giao lưu, kết nối văn hoá toàn cầu."], ans: 0 },
+                { q: "Nội dung nào sau đây phản ánh đúng ý nghĩa của các cuộc cách mạng công nghiệp thời kì cận đại về mặt văn hóa?", opts: ["Dẫn đến sự hình thành các lực lượng xã hội mới.", "Thúc đẩy sự giao lưu và kết nối văn hoá toàn cầu.", "Tạo động lực cho sự tăng trưởng của công nghiệp.", "Tạo ra sự dịch chuyển trong tỉ lệ cư dân thành thị."], ans: 1 }
+            ]
+        };
+
+        // True/False Bank (21 questions total)
+        const TF_BANK = {
+            b1: [
+                { q: "Đọc đoạn tư liệu: “Thời phong kiến, vua sai coi việc chép sử, cho nên dẫu thế nào sự chép sử cũng không được tự do, thường có ý thiên vị về nhà vua...” (Trần Trọng Kim, Việt Nam sử lược)", items: [{ text: "Đoạn tư liệu là đoạn trích từ sách “Đại Việt sử lược”.", ans: false }, { text: "Trần Trọng Kim khẳng định đối tượng sử học thời cổ - trung đại chủ yếu ghi chép hoạt động của vua, quan, triều đình… ít chú ý đến quần chúng nhân dân.", ans: true }, { text: "Đoạn trích cung cấp tri thức về quan niệm đối tượng sử học phương Đông thời cổ - trung đại.", ans: true }, { text: "Đoạn trích phản ánh việc chép sử của các quan thời xưa chưa chính xác.", ans: false }] },
+                { q: "Đọc đoạn tư liệu về việc Mỹ ném hai quả bom nguyên tử xuống Hi-rô-si-ma và Na-ga-xa-ki (đầu tháng 8-1945) với hai luồng ý kiến trái chiều.", items: [{ text: "Hiện thực lịch sử là đầu tháng 8 – 1945, quân đội Mĩ ném bom nguyên tử xuống hai thành phố lớn của Nhật Bản.", ans: true }, { text: "Nhận thức “Mỹ ném bom nguyên tử xuống Nhật Bản hạn chế thiệt hại sinh mạng cho các bên tham chiến” có trước sự kiện Mỹ ném bom.", ans: false }, { text: "Nhận thức “Mỹ không cần thiết phải ném bom nguyên tử. Đó là tội ác chiến tranh” có sau sự kiện Mỹ ném bom.", ans: true }, { text: "Sự kiện quân đội Mỹ ném bom nguyên tử xuống Nhật Bản được nhận thức giống nhau và khách quan.", ans: false }] },
+                { q: "Đọc đoạn tư liệu về sự kiện ngày 2/9/1945 tại quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập.", items: [{ text: "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn độc lập là hiện thực lịch sử.", ans: true }, { text: "Cách mạng tháng Tám “là kết quả của quá trình kết hợp nhuần nhuyễn những điều kiện chủ quan và khách quan thuận lợi” là lịch sử được con người nhận thức.", ans: true }, { text: "Một trong những nguyên nhân dẫn đến nhận thức khác nhau về sự kiện là do quan điểm tiếp cận khác nhau.", ans: true }, { text: "Tất cả những nhận thức về sự kiện cách mạng tháng Tám thành công đều khách quan, trung thực.", ans: false }] },
+                { q: "Đọc đoạn tư liệu của Đại tướng Võ Nguyên Giáp kể về việc Bác Hồ tìm cuốn Việt Nam sử lược trao cho lãnh đạo kháng chiến đọc.", items: [{ text: "Đoạn tư liệu nhấn mạnh quan điểm của Võ Nguyên Giáp về vị trí, tầm quan trọng của bộ môn Lịch sử trong giáo dục truyền thống yêu nước.", ans: true }, { text: "Toàn bộ cuộc chiến đấu của nhân dân ta trong thế kỉ XX chỉ có thể được khôi phục lại qua cuốn Việt Nam sử lược.", ans: false }, { text: "Một trong những chức năng của Sử học được nhắc đến là giúp thế hệ sau có nhiều bài học kinh nghiệm quý báu.", ans: true }, { text: "Chức năng xã hội của cuốn Việt Nam sử lược được nhắc đến là “biên soạn mạch lạc về lịch sử nước nhà”.", ans: false }] },
+                { q: "Đọc tư liệu 1 (Đại Việt sử kí toàn thư: “Sử để ghi việc, mà việc hay hoặc dở đều dùng làm gương răn cho đời sau”) và tư liệu 2 (Hồ Chí Minh: “Dân ta phải biết sử ta...”).", items: [{ text: "Đoạn tư liệu 1 vừa phản ánh chức năng khoa học, vừa phản ánh chức năng xã hội của Sử học.", ans: true }, { text: "“…việc hay hoặc dở đều dùng làm gương răn cho đời sau” phản ánh nhiệm vụ cung cấp tri thức khoa học của Sử học.", ans: false }, { text: "Ở đoạn tư liệu 2, Hồ Chí Minh khuyến khích nhân dân ta nên tìm hiểu, nghiên cứu về lịch sử nước nhà.", ans: true }, { text: "Ý nghĩa sâu xa của cả hai đoạn tư liệu là đều nhấn mạnh tầm quan trọng của tri thức lịch sử đối với quốc gia, dân tộc.", ans: true }] }
+            ],
+            b2: [
+                { q: "Đọc đoạn tư liệu về sự cần thiết phải học tập lịch sử suốt đời: “Tri thức lịch sử rất rộng lớn và đa dạng...”", items: [{ text: "Tri thức lịch sử rộng lớn và đa dạng. Muốn hiểu lịch sử đúng đắn cần một quá trình lâu dài.", ans: true }, { text: "Tri thức lịch sử biến đổi và phát triển không ngừng.", ans: true }, { text: "Những nhận thức về lịch sử hôm nay sẽ không thay đổi vào ngày mai.", ans: false }, { text: "Giúp con người mở rộng và cập nhật vốn kiến thức, hoàn thiện và phát triển bản thân.", ans: true }] },
+                { q: "Đọc thông tin tư liệu: “Tri thức lịch sử có vai trò trang bị những hiểu biết về quá khứ cho cá nhân và xã hội...”", items: [{ text: "Trang bị những hiểu biết về quá khứ cho cá nhân và xã hội.", ans: true }, { text: "Góp phần bảo tồn và phát huy những giá trị lịch sử, văn hóa của các cộng đồng.", ans: true }, { text: "Là cơ sở để các cộng đồng cùng chung sống và phát triển bền vững.", ans: true }, { text: "Chỉ bảo tồn và phát huy giá trị lịch sử, văn hoá của một dân tộc.", ans: false }] },
+                { q: "Đọc thông tin tư liệu: “Lịch sử cung cấp cho con người những kinh nghiệm quý báu của người xưa... cũng là ôn cố, tri tân.”", items: [{ text: "Giúp con người nhận thức sâu sắc về cội nguồn.", ans: true }, { text: "Là nền tảng để tồn tại, giữ gìn và phát huy các giá trị lịch sử, văn hóa.", ans: true }, { text: "Đúc kết và vận dụng thành công bài học trong quá khứ, tránh những sai lầm lặp lại.", ans: true }, { text: "Hiểu biết về cội nguồn, bản sắc là cơ sở để con người hiểu chính mình và thế giới.", ans: true }] }
+            ],
+            b3: [
+                { q: "Đọc đoạn tư liệu về Dân ca quan họ (được UNESCO ghi danh năm 2009).", items: [{ text: "Dân ca quan họ là một loại hình di sản văn hóa phi vật thể của Việt Nam đã được UNESCO ghi danh.", ans: true }, { text: "Giá trị của dân ca Quan họ đã được xác định đúng và phát huy nhờ những nghiên cứu của Sử học.", ans: true }, { text: "Việc phát triển các làng quan họ, câu lạc bộ Dân ca Quan họ là thành công của công tác bảo tồn di sản.", ans: true }, { text: "Việc quảng bá hình ảnh Dân ca Quan họ là nhiệm vụ duy nhất của những nhà nghiên cứu Sử học.", ans: false }] },
+                { q: "Đọc đoạn tư liệu về việc Việt Nam được bầu chọn là “Điểm đến hàng đầu châu Á về di sản, ẩm thực và văn hóa” (2020).", items: [{ text: "Đoạn tư liệu cung cấp thông tin về vai trò của Sử học đối với công tác bảo tồn di sản văn hóa.", ans: false }, { text: "Các di tích lịch sử - văn hóa là một trong những nguồn tài nguyên du lịch quý giá của Việt Nam.", ans: true }, { text: "Phố cổ Hà Nội, Cố đô Hoa Lư, Phố cổ Hội An, Vịnh Hạ Long đều là di tích lịch sử - văn hóa.", ans: false }, { text: "Các di sản được quan tâm kết hợp bảo tồn và khai thác khoa học thông qua quảng bá và du lịch.", ans: true }] },
+                { q: "Đọc đoạn tư liệu về Khu di tích trung tâm Hoàng thành Thăng Long (được UNESCO ghi danh năm 2010).", items: [{ text: "Trung tâm Hoàng thành Thăng Long là di tích lịch sử - cách mạng đã được UNESCO ghi danh.", ans: false }, { text: "Hoàng thành Thăng Long là kinh đô của Đại Việt trong suốt các triều đại Lý, Trần, Hậu Lê, Nguyễn.", ans: false }, { text: "Hoàng thành Thăng Long trở thành điểm du lịch nổi tiếng nhờ giá trị lịch sử, văn hóa lâu đời.", ans: true }, { text: "Hoàng thành Thăng Long còn là nguồn sử liệu quan trọng để nghiên cứu về văn minh Đại Việt.", ans: true }] },
+                { q: "Đọc đoạn tư liệu: “Di sản lịch sử - văn hóa là cầu nối quá khứ - hiện tại – tương lai...”", items: [{ text: "Bảo tồn và phát huy giá trị di sản là hoạt động lưu giữ, bảo vệ và lan tỏa giá trị thế hệ trước để lại.", ans: true }, { text: "Trách nhiệm bảo tồn di sản chỉ thuộc về chính quyền và nhà nghiên cứu lịch sử.", ans: false }, { text: "Đây là cách duy nhất để có thể quảng bá hình ảnh đất nước và con người Việt Nam ra thế giới.", ans: false }, { text: "Bảo tồn và phát huy giá trị di sản không chỉ có ý nghĩa giáo dục mà còn mang lại giá trị kinh tế - xã hội.", ans: true }] },
+                { q: "Đọc đoạn tư liệu về mối quan hệ tương tác hai chiều giữa du lịch và bảo vệ di sản.", items: [{ text: "Nội dung chủ đạo đề cập đến vai trò của du lịch đối với công tác bảo tồn di tích lịch sử, văn hóa.", ans: true }, { text: "Du lịch văn hóa là loại hình phổ biến dựa vào nguồn tài nguyên di tích lịch sử - văn hóa.", ans: true }, { text: "Sự phát triển của du lịch là nguyên nhân duy nhất khiến chính quyền quan tâm bảo tồn di sản.", ans: false }, { text: "Sự phát triển của ngành du lịch và việc bảo vệ di sản có quan hệ tỉ lệ nghịch với nhau.", ans: false }] },
+                { q: "Đọc tư liệu 1 (Luật du lịch năm 2010) và tư liệu 2 (du lịch châu Âu, các khía cạnh văn hóa chiếm khoảng 40%).", items: [{ text: "Điểm chung của cả hai đoạn tư liệu là đều đề cập đến giá trị lịch sử - văn hóa phục vụ phát triển du lịch.", ans: true }, { text: "Luật du lịch Việt Nam 2010 quy định tài nguyên du lịch văn hóa bao gồm cả di sản vật thể và phi vật thể.", ans: true }, { text: "Chùa Bái Đính, chùa Tam Chúc có thể được xếp vào tài nguyên du lịch văn hóa.", ans: true }, { text: "Theo tác giả, tài nguyên du lịch văn hóa chiếm tỉ trọng gần như tuyệt đối trong giá trị du lịch châu Âu.", ans: false }] }
+            ],
+            b4: [
+                { q: "Đọc đoạn tư liệu về chất liệu viết chữ của người Ai Cập, Lưỡng Hà và Trung Quốc cổ đại (văn tự giáp cốt).", items: [{ text: "Chữ giáp cốt là một thành tựu về văn học của người Trung Quốc thời cổ đại.", ans: false }, { text: "Người Ai Cập, Lưỡng Hà và Trung Quốc đều sáng tạo ra được chữ viết riêng của mình.", ans: true }, { text: "Chữ viết của họ lúc đầu đều được viết trên các chất liệu giấy khác nhau.", ans: false }, { text: "Hiện nay đã phát hiện được các tác phẩm văn học đồ sộ viết bằng chữ giáp cốt.", ans: false }] },
+                { q: "Đọc đoạn tư liệu về chữ viết của người Trung Quốc thời nhà Thương (hơn 100.000 mảnh mai rùa, xương thú).", items: [{ text: "Văn tự giáp cốt được phát hiện lần đầu tiên vào năm 1899.", ans: true }, { text: "Chữ viết của người Ai Cập cổ đại được khắc trên mai rùa và xương thú.", ans: false }, { text: "Tổng số chữ giáp cốt đã phát hiện khoảng 4500 chữ, đã đọc được 1700 chữ.", ans: true }, { text: "Chữ giáp cốt chưa thể ghép được thành các đoạn văn dài.", ans: false }] },
+                { q: "Xem bảng dữ kiện về một số thành tựu của các nền văn minh phương Đông (Ai Cập, Trung Hoa, Ấn Độ).", items: [{ text: "Cư dân Ai Cập cổ đại viết chữ tượng hình trên mai rùa hoặc xương thú.", ans: false }, { text: "Ấn Độ và Trung Quốc là quê hương của một số tôn giáo được truyền ra bên ngoài.", ans: true }, { text: "Các công trình kiến trúc của cư dân phương Đông gắn liền với thành tựu khoa học tự nhiên.", ans: true }, { text: "Trong thời cổ đại, cả ba nền văn minh đều có ảnh hưởng đến văn hóa Việt Nam.", ans: false }] },
+                { q: "Xem bảng dữ kiện về chữ viết và tư tưởng - tôn giáo của Ấn Độ và Trung Hoa.", items: [{ text: "Ấn Độ và Trung Hoa vừa là quê hương của tôn giáo lớn, vừa du nhập tôn giáo từ bên ngoài.", ans: true }, { text: "Khác với Trung Hoa, văn minh Ấn Độ là nền văn minh mang đậm tính tôn giáo huyền bí và khép kín.", ans: false }, { text: "Chữ viết Ấn Độ và Trung Hoa đều ảnh hưởng đến chữ viết một số nước châu Á.", ans: true }, { text: "Từ loại hình chữ viết cổ nhất, cả hai đều chỉnh lý và phát triển chữ viết ngày càng hoàn thiện.", ans: true }] },
+                { q: "Đọc đoạn dữ liệu về khái niệm văn hóa và văn minh.", items: [{ text: "Văn minh là trạng thái tiến hoá, phát triển cao của nền văn hoá.", ans: true }, { text: "Chữ viết là một trong những tiêu chí đánh dấu con người bước vào thời đại văn minh.", ans: true }, { text: "Văn minh ra đời trước, phát triển đến trình độ nào đó thì văn hóa ra đời.", ans: false }, { text: "Văn hoá mang nét đặc trưng cho bản sắc riêng của một cộng đồng người.", ans: true }] }
+            ],
+            b5: [
+                { q: "Đọc đoạn tư liệu về Phong trào Phục hưng (Renaissance) xuất hiện vào thế kỉ XIV ở Ý.", items: [{ text: "Phong trào Phục hưng chủ yếu giới hạn trong lĩnh vực hội họa và kiến trúc.", ans: false }, { text: "Ý được coi là cái nôi của phong trào Phục hưng.", ans: true }, { text: "Tư tưởng nhân văn trong phong trào Phục hưng chịu ảnh hưởng từ văn minh Hy Lạp - La Mã cổ đại.", ans: true }, { text: "Phong trào Phục hưng chịu ảnh hưởng mạnh mẽ từ văn minh phương Đông.", ans: false }] },
+                { q: "Đọc đoạn tư liệu về văn minh Hy Lạp - La Mã cổ đại (đền Parthenon, đấu trường Colosseum).", items: [{ text: "Nền dân chủ Athens và hệ thống luật pháp La Mã có ảnh hưởng lâu dài đến chính trị hiện đại.", ans: true }, { text: "Văn minh Hy Lạp - La Mã cổ đại là cơ sở của nền văn hóa châu Âu hiện đại.", ans: true }, { text: "Thành tựu văn học và triết học của Hy Lạp - La Mã chủ yếu phục vụ mục đích quân sự.", ans: false }, { text: "Đền Parthenon hay đấu trường Colosseum là minh chứng cho trình độ kiến trúc của hai nền văn minh.", ans: true }] }
+            ],
+            b6: []
+        };
+
+        const EXAM_MODES = [
+            { id: 'b1', name: 'Bài 1', desc: 'Hiện thực & nhận thức lịch sử', mcq: 10, tf: 5, color: 'blue' },
+            { id: 'b2', name: 'Bài 2', desc: 'Tri thức lịch sử và cuộc sống', mcq: 12, tf: 3, color: 'indigo' },
+            { id: 'b3', name: 'Bài 3', desc: 'Sử học với di sản & du lịch', mcq: 20, tf: 6, color: 'teal' },
+            { id: 'b4', name: 'Bài 4', desc: 'Văn minh phương Đông', mcq: 14, tf: 5, color: 'amber' },
+            { id: 'b5', name: 'Bài 5', desc: 'Văn minh phương Tây', mcq: 28, tf: 2, color: 'purple' },
+            { id: 'b6', name: 'CM Công nghiệp', desc: 'Thời kì cận đại', mcq: 15, tf: 0, color: 'rose' },
+            { id: 'all_exam', name: 'Thi Tổng Hợp', desc: 'Tất cả 6 phần đề cương', mcq: 99, tf: 21, color: 'emerald', fullWidth: true }
+        ];
+
+        // ============================================================
+        // 3. STATE & FIREBASE SETUP
+        // ============================================================
+        let selectedMode = 'b1';
+        let activeQuestions = { mcq: [], tf: [] };
+        let userAnswers = { mcq: {}, tf: {} };
+        let flaggedQuestions = new Set();
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let lastResultObj = null;
+        let allLogs = [];
+
+        let currentTheoryFilter = 'all';
+        let collapsedLessons = new Set();
+
+        const STORAGE_LOGS_KEY = 'ls10_exam_logs_v2';
+        const STORAGE_FB_KEY = 'ls10_firebase_db_url_v1';
+        const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('ls10_realtime_logs') : null;
+        let firebasePollInterval = null;
+
+        function getFirebaseUrl() {
+            const raw = localStorage.getItem(STORAGE_FB_KEY) || '';
+            try {
+                const parsed = JSON.parse(raw);
+                return (parsed.databaseURL || '').replace(/\/+$/, '');
+            } catch {
+                return raw.trim().replace(/\/+$/, '');
+            }
+        }
+
+        function saveLocalLogs(logs) {
+            try {
+                localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs.slice(0, 200)));
+            } catch (e) { console.warn(e); }
+        }
+
+        function loadLocalLogs() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        async function pushLogToFirebase(entry) {
+            const dbUrl = getFirebaseUrl();
+            if (!dbUrl) return false;
+            try {
+                const res = await fetch(`${dbUrl}/artifacts/lichsu10-hk1-2026/exam_logs.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(entry)
+                });
+                return res.ok;
+            } catch (e) {
+                console.warn('Firebase push failed:', e);
+                return false;
+            }
+        }
+
+        async function fetchLogsFromFirebase() {
+            const dbUrl = getFirebaseUrl();
+            if (!dbUrl) return null;
+            try {
+                const res = await fetch(`${dbUrl}/artifacts/lichsu10-hk1-2026/exam_logs.json`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!data) return [];
+                return Object.entries(data).map(([id, val]) => ({ id, ...val }));
+            } catch {
+                return null;
+            }
+        }
+
+        function mergeLogs(listA, listB) {
+            const map = new Map();
+            [...(listA || []), ...(listB || [])].forEach(item => {
+                const key = item.id || `${item.name}_${item.timestamp}`;
+                if (!map.has(key)) map.set(key, item);
+            });
+            return Array.from(map.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        async function initRealtimeSync() {
+            allLogs = loadLocalLogs();
+            updateBadgeAndRender();
+
+            if (broadcastChannel) {
+                broadcastChannel.onmessage = (ev) => {
+                    if (ev.data && ev.data.type === 'NEW_LOG' && ev.data.entry) {
+                        allLogs = mergeLogs([ev.data.entry], allLogs);
+                        saveLocalLogs(allLogs);
+                        updateBadgeAndRender();
+                    }
+                };
+            }
+
+            const dbUrl = getFirebaseUrl();
+            const statusEl = document.getElementById('connection-status');
+            if (dbUrl) {
+                statusEl.textContent = 'Realtime DB (Xuyên thiết bị)';
+                const syncNow = async () => {
+                    const remote = await fetchLogsFromFirebase();
+                    if (remote) {
+                        allLogs = mergeLogs(remote, loadLocalLogs());
+                        saveLocalLogs(allLogs);
+                        updateBadgeAndRender();
+                    }
+                };
+                await syncNow();
+                clearInterval(firebasePollInterval);
+                firebasePollInterval = setInterval(syncNow, 6000);
+            } else {
+                statusEl.textContent = 'Realtime Tab + Local';
+            }
+        }
+
+        function updateBadgeAndRender() {
+            document.getElementById('log-count-badge').textContent = allLogs.length;
+            renderLogs();
+        }
+
+        // ============================================================
+        // 4. UI RENDERING, FOCUS MODE & NAVIGATION
+        // ============================================================
+        window.toggleFocusMode = function() {
+            const isFocus = document.body.classList.toggle('focus-mode');
+            document.getElementById('focus-mode-label').textContent = isFocus ? 'Thoát tập trung' : 'Tập trung';
+        };
+
+        window.quickJumpLesson = function(lessonId) {
+            switchTab('theory');
+            collapsedLessons.delete(lessonId);
+            filterTheory(lessonId);
+        };
+
+        window.switchTab = function(tab) {
+            ['theory', 'exam', 'log'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.toggle('tab-active', t === tab);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.filterTheory = function(lessonId) {
+            currentTheoryFilter = lessonId;
+            document.querySelectorAll('.theory-filter-btn').forEach(btn => {
+                const isActive = btn.dataset.lesson === lessonId;
+                btn.className = isActive
+                    ? 'theory-filter-btn bg-[#1B4353] text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition'
+                    : 'theory-filter-btn bg-[#F3EFE6] text-[#1A242B] hover:bg-[#E7E0D0] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition';
+            });
+            renderTheory(lessonId);
+        };
+
+        window.toggleTheoryCollapse = function(id) {
+            if (collapsedLessons.has(id)) collapsedLessons.delete(id);
+            else collapsedLessons.add(id);
+            renderTheory(currentTheoryFilter);
+        };
+
+        window.setAllTheoryCollapsed = function(collapse) {
+            if (collapse) THEORY_DATA.forEach(d => collapsedLessons.add(d.id));
+            else collapsedLessons.clear();
+            renderTheory(currentTheoryFilter);
+        };
+
+        window.practiceSingleLesson = function(lessonId) {
+            selectedMode = lessonId;
+            renderExamModes();
+            switchTab('exam');
+            resetToSetup();
+        };
+
+        function renderTheory(filter = 'all') {
+            const container = document.getElementById('theory-content');
+            const query = (document.getElementById('theory-search')?.value || '').trim().toLowerCase();
+            let items = filter === 'all' ? THEORY_DATA : THEORY_DATA.filter(i => i.id === filter);
+            if (query) {
+                items = items.filter(i => (i.title + ' ' + i.content).toLowerCase().includes(query));
+            }
+            if (items.length === 0) {
+                container.innerHTML = `<div class="bg-[#FFFDF9] border border-[#E5DEC9] rounded-2xl p-8 text-center text-[#5C6B73]">Không tìm thấy nội dung phù hợp với từ khóa "${query}".</div>`;
+                return;
+            }
+            container.innerHTML = items.map(item => {
+                const isCollapsed = collapsedLessons.has(item.id);
+                return `
+                    <article class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] overflow-hidden shadow-2xs">
+                        <div class="bg-[#F3EFE6]/80 border-b border-[#E5DEC9] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 rounded-lg bg-[#1B4353] text-amber-300 flex items-center justify-center font-bold text-xs shrink-0">${item.id.toUpperCase()}</span>
+                                <div class="min-w-0">
+                                    <h3 class="font-editorial font-bold text-[#1A242B] text-base sm:text-lg truncate">${item.title}</h3>
+                                    <p class="text-[11px] text-[#5C6B73]">${item.meta}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="practiceSingleLesson('${item.id}')" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-pen"></i> Làm bài riêng bài này
+                                </button>
+                                <button onclick="toggleTheoryCollapse('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5DEC9] hover:bg-[#EFEAE0] text-xs font-semibold text-[#1A242B] transition">
+                                    <i class="fa-solid ${isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'}"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 sm:p-6 ${isCollapsed ? 'hidden' : ''}">${item.content}</div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderExamModes() {
+            const grid = document.getElementById('exam-mode-grid');
+            grid.innerHTML = EXAM_MODES.map(m => `
+                <button onclick="selectExamMode('${m.id}')" data-mode="${m.id}" class="exam-mode-card text-left p-4 rounded-xl border-2 transition ${m.fullWidth ? 'sm:col-span-2 lg:col-span-3' : ''} ${selectedMode === m.id ? 'border-[#1B4353] bg-[#F3EFE6]' : 'border-[#E5DEC9] hover:border-[#1B4353]/50 bg-white'}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-[#1A242B]">${m.name}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1B4353]/10 text-[#1B4353]">${m.mcq} TN${m.tf > 0 ? ` + ${m.tf} Đ/S` : ''}</span>
+                    </div>
+                    <p class="text-xs text-[#5C6B73] mt-1">${m.desc}</p>
+                </button>
+            `).join('');
+        }
+
+        window.selectExamMode = function(modeId) {
+            selectedMode = modeId;
+            renderExamModes();
+        };
+
+        // ============================================================
+        // 5. EXAM LOGIC (SHUFFLE, FLAG, NAVIGATOR, GRADING)
+        // ============================================================
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        window.startExam = function() {
+            const name = document.getElementById('student-name').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+            if (!name || !cls) {
+                showModal('Thiếu thông tin', 'Vui lòng nhập đầy đủ Họ tên và Lớp trước khi bắt đầu làm bài.');
+                return;
+            }
+
+            const shuffleQ = document.getElementById('opt-shuffle-q').checked;
+            const shuffleO = document.getElementById('opt-shuffle-o').checked;
+
+            let mcqPool = [];
+            let tfPool = [];
+            if (selectedMode === 'all_exam') {
+                ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].forEach(k => {
+                    mcqPool.push(...(MCQ_BANK[k] || []).map(q => ({ ...q, lessonId: k })));
+                    tfPool.push(...(TF_BANK[k] || []).map(q => ({ ...q, lessonId: k })));
+                });
+            } else {
+                mcqPool = (MCQ_BANK[selectedMode] || []).map(q => ({ ...q, lessonId: selectedMode }));
+                tfPool = (TF_BANK[selectedMode] || []).map(q => ({ ...q, lessonId: selectedMode }));
+            }
+
+            const orderedMcq = shuffleQ ? shuffleArray(mcqPool) : mcqPool;
+            const shuffledMcq = orderedMcq.map((qObj, idx) => {
+                const indexedOpts = qObj.opts.map((optText, i) => ({ text: optText, isCorrect: i === qObj.ans }));
+                const finalOpts = shuffleO ? shuffleArray(indexedOpts) : indexedOpts;
+                return {
+                    id: `mcq_${idx}`,
+                    lessonId: qObj.lessonId,
+                    q: qObj.q,
+                    opts: finalOpts.map(o => o.text),
+                    correctIdx: finalOpts.findIndex(o => o.isCorrect)
+                };
+            });
+
+            const orderedTf = shuffleQ ? shuffleArray(tfPool) : tfPool;
+            const shuffledTf = orderedTf.map((qObj, idx) => ({
+                id: `tf_${idx}`,
+                lessonId: qObj.lessonId,
+                q: qObj.q,
+                items: qObj.items.map((it, i) => ({ text: it.text, ans: it.ans, label: ['a', 'b', 'c', 'd'][i] }))
+            }));
+
+            activeQuestions = { mcq: shuffledMcq, tf: shuffledTf };
+            userAnswers = { mcq: {}, tf: {} };
+            flaggedQuestions = new Set();
+
+            const modeInfo = EXAM_MODES.find(m => m.id === selectedMode);
+            document.getElementById('active-exam-title').textContent = `Thi thử: ${modeInfo.name} (${modeInfo.desc})`;
+            document.getElementById('active-student-info').textContent = `Học sinh: ${name} — Lớp: ${cls}`;
+            document.getElementById('exam-setup').classList.add('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+
+            renderActiveQuestions();
+            renderQuestionNav();
+            updateProgress();
+
+            elapsedSeconds = 0;
+            clearInterval(timerInterval);
+            document.getElementById('exam-timer').textContent = '00:00';
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+                const secs = String(elapsedSeconds % 60).padStart(2, '0');
+                document.getElementById('exam-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        function renderActiveQuestions() {
+            const container = document.getElementById('questions-container');
+            let html = '';
+
+            if (activeQuestions.mcq.length > 0) {
+                html += `<div class="bg-[#1B4353] text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-xs">PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (${activeQuestions.mcq.length} câu)</div>`;
+                const letters = ['A', 'B', 'C', 'D'];
+                activeQuestions.mcq.forEach((item, idx) => {
+                    html += `
+                        <div id="card_${item.id}" class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-4 sm:p-5 shadow-2xs scroll-mt-44">
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <p class="font-semibold text-[#1A242B] text-sm sm:text-base"><span class="text-[#1B4353] font-bold">Câu ${idx + 1}:</span> ${item.q}</p>
+                                <button type="button" onclick="toggleFlag('${item.id}')" id="flag_btn_${item.id}" title="Đánh dấu xem lại" class="px-2.5 py-1 rounded-lg border border-[#E5DEC9] bg-white hover:bg-amber-50 text-xs text-[#5C6B73] shrink-0 transition">
+                                    <i class="fa-regular fa-flag"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${item.opts.map((opt, optIdx) => `
+                                    <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-[#E5DEC9] bg-white cursor-pointer hover:bg-[#F7F4EE] transition has-[:checked]:border-[#1B4353] has-[:checked]:bg-[#1B4353]/5">
+                                        <input type="radio" name="${item.id}" value="${optIdx}" onchange="recordMcq('${item.id}', ${optIdx})" class="mt-1 accent-[#1B4353]">
+                                        <span class="text-sm text-[#1A242B]"><b>${letters[optIdx]}.</b> ${opt}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+
+            if (activeQuestions.tf.length > 0) {
+                html += `<div class="bg-amber-900 text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base shadow-xs mt-8">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (${activeQuestions.tf.length} câu — mỗi câu 4 ý)</div>`;
+                activeQuestions.tf.forEach((item, idx) => {
+                    html += `
+                        <div id="card_${item.id}" class="bg-[#FFFDF9] rounded-2xl border border-[#E5DEC9] p-4 sm:p-5 shadow-2xs scroll-mt-44">
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="bg-[#F7F4EE] border-l-4 border-amber-700 rounded-r-xl p-3.5 flex-1">
+                                    <p class="font-semibold text-[#1A242B] text-sm sm:text-base"><span class="text-amber-800 font-bold">Câu ${idx + 1}:</span> ${item.q}</p>
+                                </div>
+                                <button type="button" onclick="toggleFlag('${item.id}')" id="flag_btn_${item.id}" title="Đánh dấu xem lại" class="px-2.5 py-1.5 rounded-lg border border-[#E5DEC9] bg-white hover:bg-amber-50 text-xs text-[#5C6B73] shrink-0 transition">
+                                    <i class="fa-regular fa-flag"></i>
+                                </button>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${item.items.map((sub, sIdx) => `
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-white border border-[#E5DEC9]">
+                                        <span class="text-sm text-[#1A242B] flex-1"><b>${sub.label})</b> ${sub.text}</span>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <label class="px-3.5 py-1.5 rounded-lg border border-[#E5DEC9] bg-[#F7F4EE] text-xs font-bold cursor-pointer has-[:checked]:bg-emerald-700 has-[:checked]:text-white has-[:checked]:border-emerald-700 transition">
+                                                <input type="radio" name="${item.id}_${sIdx}" value="true" onchange="recordTf('${item.id}', ${sIdx}, true)" class="sr-only"> Đúng
+                                            </label>
+                                            <label class="px-3.5 py-1.5 rounded-lg border border-[#E5DEC9] bg-[#F7F4EE] text-xs font-bold cursor-pointer has-[:checked]:bg-rose-700 has-[:checked]:text-white has-[:checked]:border-rose-700 transition">
+                                                <input type="radio" name="${item.id}_${sIdx}" value="false" onchange="recordTf('${item.id}', ${sIdx}, false)" class="sr-only"> Sai
+                                            </label>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderQuestionNav() {
+            const nav = document.getElementById('question-nav-grid');
+            let html = '';
+            activeQuestions.mcq.forEach((item, idx) => {
+                const isDone = userAnswers.mcq[item.id] !== undefined;
+                const isFlag = flaggedQuestions.has(item.id);
+                const cls = isFlag ? 'bg-amber-400 text-[#1A242B] border-amber-500' : (isDone ? 'bg-[#1B4353] text-white border-[#1B4353]' : 'bg-white text-[#1A242B] border-[#E5DEC9]');
+                html += `<button type="button" onclick="jumpToCard('${item.id}')" class="h-8 rounded-lg border text-xs font-bold transition ${cls}">${idx + 1}</button>`;
+            });
+            activeQuestions.tf.forEach((item, idx) => {
+                const subObj = userAnswers.tf[item.id] || {};
+                const doneCount = Object.keys(subObj).length;
+                const isDone = doneCount === 4;
+                const isFlag = flaggedQuestions.has(item.id);
+                const cls = isFlag ? 'bg-amber-400 text-[#1A242B] border-amber-500' : (isDone ? 'bg-emerald-700 text-white border-emerald-700' : (doneCount > 0 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-amber-900 border-[#E5DEC9]'));
+                html += `<button type="button" onclick="jumpToCard('${item.id}')" class="h-8 rounded-lg border text-xs font-bold transition ${cls}">Đ${idx + 1}</button>`;
+            });
+            nav.innerHTML = html;
+        }
+
+        window.jumpToCard = function(id) {
+            document.getElementById(`card_${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.toggleFlag = function(id) {
+            if (flaggedQuestions.has(id)) flaggedQuestions.delete(id);
+            else flaggedQuestions.add(id);
+            const btn = document.getElementById(`flag_btn_${id}`);
+            if (btn) {
+                const active = flaggedQuestions.has(id);
+                btn.className = active
+                    ? 'px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-400 text-xs text-[#1A242B] font-bold shrink-0 transition'
+                    : 'px-2.5 py-1.5 rounded-lg border border-[#E5DEC9] bg-white hover:bg-amber-50 text-xs text-[#5C6B73] shrink-0 transition';
+                btn.innerHTML = `<i class="${active ? 'fa-solid' : 'fa-regular'} fa-flag"></i>`;
+            }
+            renderQuestionNav();
+        };
+
+        window.recordMcq = function(qId, optIdx) {
+            userAnswers.mcq[qId] = optIdx;
+            updateProgress();
+            renderQuestionNav();
+        };
+
+        window.recordTf = function(qId, sIdx, val) {
+            if (!userAnswers.tf[qId]) userAnswers.tf[qId] = {};
+            userAnswers.tf[qId][sIdx] = val;
+            updateProgress();
+            renderQuestionNav();
+        };
+
+        function updateProgress() {
+            const totalUnits = activeQuestions.mcq.length + (activeQuestions.tf.length * 4);
+            let answered = Object.keys(userAnswers.mcq).length;
+            Object.values(userAnswers.tf).forEach(subObj => {
+                answered += Object.keys(subObj).length;
+            });
+            const pct = totalUnits > 0 ? Math.round((answered / totalUnits) * 100) : 0;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${answered}/${totalUnits} (${pct}%)`;
+        }
+
+        window.confirmSubmitExam = function() {
+            showModal(
+                'Xác nhận nộp bài',
+                'Bạn có chắc chắn muốn nộp bài thi ngay bây giờ? Hệ thống sẽ chấm điểm, lưu vào nhật ký chung và gửi về email chủ.',
+                true,
+                submitExam
+            );
+        };
+
+        window.cancelExam = function() {
+            showModal('Hủy bài làm', 'Tiến độ bài làm hiện tại sẽ không được lưu. Bạn có muốn quay lại?', true, () => {
+                clearInterval(timerInterval);
+                resetToSetup();
+            });
+        };
+
+        async function submitExam() {
+            clearInterval(timerInterval);
+            const name = document.getElementById('student-name').value.trim();
+            const cls = document.getElementById('student-class').value.trim();
+            const modeInfo = EXAM_MODES.find(m => m.id === selectedMode);
+
+            const lessonStats = {};
+            const ensureLesson = (lid) => {
+                if (!lessonStats[lid]) lessonStats[lid] = { right: 0, total: 0 };
+            };
+
+            let mcqCorrect = 0;
+            const mcqDetails = activeQuestions.mcq.map((qObj, idx) => {
+                const chosen = userAnswers.mcq[qObj.id];
+                const isRight = chosen === qObj.correctIdx;
+                if (isRight) mcqCorrect++;
+                ensureLesson(qObj.lessonId);
+                lessonStats[qObj.lessonId].total++;
+                if (isRight) lessonStats[qObj.lessonId].right++;
+                return {
+                    num: idx + 1,
+                    lessonId: qObj.lessonId,
+                    q: qObj.q,
+                    chosenText: chosen !== undefined ? qObj.opts[chosen] : '(Bỏ trống)',
+                    correctText: qObj.opts[qObj.correctIdx],
+                    isRight
+                };
+            });
+
+            let tfCorrectItems = 0;
+            const totalTfItems = activeQuestions.tf.length * 4;
+            const tfDetails = activeQuestions.tf.map((qObj, idx) => {
+                const subAns = userAnswers.tf[qObj.id] || {};
+                ensureLesson(qObj.lessonId);
+                const itemsRes = qObj.items.map((it, sIdx) => {
+                    const chosen = subAns[sIdx];
+                    const isRight = chosen === it.ans;
+                    if (isRight) tfCorrectItems++;
+                    lessonStats[qObj.lessonId].total++;
+                    if (isRight) lessonStats[qObj.lessonId].right++;
+                    return {
+                        label: it.label,
+                        text: it.text,
+                        chosen: chosen === undefined ? null : chosen,
+                        correct: it.ans,
+                        isRight
+                    };
+                });
+                return { num: idx + 1, lessonId: qObj.lessonId, q: qObj.q, items: itemsRes };
+            });
+
+            const totalPointsPossible = activeQuestions.mcq.length + totalTfItems;
+            const score10 = totalPointsPossible > 0 ? (((mcqCorrect + tfCorrectItems) / totalPointsPossible) * 10).toFixed(2) : '0.00';
+            const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const secs = String(elapsedSeconds % 60).padStart(2, '0');
+            const durationStr = `${mins}:${secs}`;
+            const nowStr = new Date().toLocaleString('vi-VN');
+
+            lastResultObj = {
+                id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name,
+                cls,
+                examId: selectedMode,
+                examName: modeInfo.name,
+                score10: parseFloat(score10),
+                mcqCorrect,
+                mcqTotal: activeQuestions.mcq.length,
+                tfCorrect: tfCorrectItems,
+                tfTotal: totalTfItems,
+                lessonStats,
+                duration: durationStr,
+                submittedAt: nowStr,
+                timestamp: Date.now(),
+                mcqDetails,
+                tfDetails
+            };
+
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-result').classList.remove('hidden');
+            document.getElementById('result-meta').textContent = `${name} • Lớp ${cls} • Bài thi: ${modeInfo.name} • Nộp lúc ${nowStr}`;
+            document.getElementById('result-score-10').textContent = score10;
+            document.getElementById('result-mcq-correct').textContent = `${mcqCorrect}/${activeQuestions.mcq.length}`;
+            document.getElementById('result-tf-correct').textContent = `${tfCorrectItems}/${totalTfItems}`;
+            document.getElementById('result-duration').textContent = durationStr;
+
+            // Lesson breakdown cards
+            const labels = { b1: 'Bài 1', b2: 'Bài 2', b3: 'Bài 3', b4: 'Bài 4', b5: 'Bài 5', b6: 'CMCN' };
+            document.getElementById('result-lesson-breakdown').innerHTML = Object.entries(lessonStats).map(([lid, st]) => `
+                <div class="bg-[#F7F4EE] border border-[#E5DEC9] rounded-xl p-2.5">
+                    <p class="text-[11px] font-bold text-[#5C6B73]">${labels[lid] || lid}</p>
+                    <p class="text-sm font-extrabold text-[#1B4353]">${st.right}/${st.total} ý đúng</p>
+                </div>
+            `).join('');
+
+            renderReviewDetails(document.getElementById('result-review-container'), lastResultObj);
+
+            // Realtime sync (Local + BroadcastChannel + Optional Firebase RTDB)
+            allLogs = mergeLogs([lastResultObj], allLogs);
+            saveLocalLogs(allLogs);
+            updateBadgeAndRender();
+            if (broadcastChannel) broadcastChannel.postMessage({ type: 'NEW_LOG', entry: lastResultObj });
+            await pushLogToFirebase(lastResultObj);
+
+            sendEmailViaFormSubmit(lastResultObj);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderReviewDetails(container, res) {
+            let html = '';
+            if (res.mcqDetails && res.mcqDetails.length > 0) {
+                html += `<div class="font-bold text-[#1B4353] border-b border-[#E5DEC9] pb-2">Phần I: Trắc nghiệm (${res.mcqCorrect}/${res.mcqTotal})</div>`;
+                res.mcqDetails.forEach(d => {
+                    html += `
+                        <div class="p-3.5 rounded-xl border ${d.isRight ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'} text-sm">
+                            <p class="font-semibold text-[#1A242B] mb-1">Câu ${d.num}: ${d.q}</p>
+                            <p class="${d.isRight ? 'text-emerald-800' : 'text-rose-800'}"><b>Bạn chọn:</b> ${d.chosenText} ${d.isRight ? '<i class="fa-solid fa-check ml-1"></i>' : '<i class="fa-solid fa-xmark ml-1"></i>'}</p>
+                            ${!d.isRight ? `<p class="text-emerald-900 mt-0.5"><b>Đáp án chuẩn:</b> ${d.correctText}</p>` : ''}
+                        </div>`;
+                });
+            }
+            if (res.tfDetails && res.tfDetails.length > 0) {
+                html += `<div class="font-bold text-amber-900 border-b border-[#E5DEC9] pb-2 pt-3">Phần II: Đúng/Sai (${res.tfCorrect}/${res.tfTotal} ý đúng)</div>`;
+                res.tfDetails.forEach(d => {
+                    html += `
+                        <div class="p-3.5 rounded-xl border border-[#E5DEC9] bg-[#F7F4EE]/60 text-sm">
+                            <p class="font-semibold text-[#1A242B] mb-2">Câu ${d.num}: ${d.q}</p>
+                            <div class="space-y-1.5">
+                                ${d.items.map(it => `
+                                    <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${it.isRight ? 'bg-emerald-100/75 text-emerald-950' : 'bg-rose-100/75 text-rose-950'} text-xs sm:text-sm">
+                                        <span><b>${it.label})</b> ${it.text}</span>
+                                        <span class="font-semibold shrink-0">Bạn: ${it.chosen === null ? 'Bỏ trống' : (it.chosen ? 'Đúng' : 'Sai')} | Chuẩn: ${it.correct ? 'Đúng' : 'Sai'}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                });
+            }
+            container.innerHTML = html;
+        }
+
+        async function sendEmailViaFormSubmit(res) {
+            const statusEl = document.getElementById('email-status-text');
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/leyenanhthu2022@gmail.com", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        _subject: `[Lịch Sử 10] ${res.name} (${res.cls}) - ${res.examName} - Điểm: ${res.score10}/10`,
+                        Ho_ten: res.name,
+                        Lop: res.cls,
+                        Bai_thi: res.examName,
+                        Diem_he_10: res.score10,
+                        Trac_nghiem_dung: `${res.mcqCorrect}/${res.mcqTotal}`,
+                        Dung_sai_dung: `${res.tfCorrect}/${res.tfTotal}`,
+                        Thoi_gian_lam: res.duration,
+                        Thoi_gian_nop: res.submittedAt
+                    })
+                });
+                if (response.ok) {
+                    statusEl.innerHTML = '<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Đã gửi kết quả tự động về email leyenanhthu2022@gmail.com thành công!</span>';
+                } else {
+                    statusEl.textContent = 'Hệ thống gửi tự động cần kích hoạt lần đầu. Bạn có thể bấm nút "Mở ứng dụng Email gửi ngay" bên dưới.';
+                }
+            } catch (e) {
+                statusEl.textContent = 'Không thể gửi tự động do kết nối mạng/chính sách trình duyệt. Hãy bấm nút "Mở ứng dụng Email gửi ngay" bên dưới.';
+            }
+        }
+
+        window.sendMailtoFallback = function() {
+            if (!lastResultObj) return;
+            const r = lastResultObj;
+            const subject = encodeURIComponent(`[Lịch Sử 10] ${r.name} (${r.cls}) - ${r.examName} - ${r.score10}/10`);
+            const body = encodeURIComponent(
+                `BÁO CÁO KẾT QUẢ THI THỬ LỊCH SỬ 10 (HK1)\n` +
+                `Họ tên: ${r.name}\nLớp: ${r.cls}\nBài thi: ${r.examName}\n` +
+                `Điểm (hệ 10): ${r.score10}\nTrắc nghiệm đúng: ${r.mcqCorrect}/${r.mcqTotal}\n` +
+                `Đúng/Sai đúng: ${r.tfCorrect}/${r.tfTotal}\nThời gian làm bài: ${r.duration}\nNộp lúc: ${r.submittedAt}`
+            );
+            window.location.href = `mailto:leyenanhthu2022@gmail.com?subject=${subject}&body=${body}`;
+        };
+
+        window.copyResultText = function() {
+            if (!lastResultObj) return;
+            const r = lastResultObj;
+            const txt = `Họ tên: ${r.name} | Lớp: ${r.cls} | Bài thi: ${r.examName} | Điểm: ${r.score10}/10 | TN: ${r.mcqCorrect}/${r.mcqTotal} | Đ/S: ${r.tfCorrect}/${r.tfTotal} | Thời gian: ${r.duration} (${r.submittedAt})`;
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showModal('Đã sao chép', 'Đã sao chép tóm tắt kết quả bài làm vào bộ nhớ tạm.');
+        };
+
+        window.resetToSetup = function() {
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-setup').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ============================================================
+        // 6. LOGS TABLE & DETAIL MODAL
+        // ============================================================
+        window.renderLogs = function() {
+            const search = (document.getElementById('log-search').value || '').toLowerCase();
+            const examFilter = document.getElementById('log-filter-exam').value;
+
+            const filtered = allLogs.filter(log => {
+                const matchSearch = (log.name || '').toLowerCase().includes(search) || (log.cls || '').toLowerCase().includes(search);
+                const matchExam = examFilter === 'all' || log.examId === examFilter;
+                return matchSearch && matchExam;
+            });
+
+            document.getElementById('stat-total-submissions').textContent = allLogs.length;
+            if (allLogs.length > 0) {
+                const scores = allLogs.map(l => Number(l.score10) || 0);
+                const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+                const max = Math.max(...scores).toFixed(2);
+                document.getElementById('stat-avg-score').textContent = avg;
+                document.getElementById('stat-max-score').textContent = max;
+                document.getElementById('stat-latest-submission').textContent = `${allLogs[0].name} (${allLogs[0].score10}đ)`;
+            } else {
+                document.getElementById('stat-avg-score').textContent = '0.00';
+                document.getElementById('stat-max-score').textContent = '0.00';
+                document.getElementById('stat-latest-submission').textContent = 'Chưa có';
+            }
+
+            const tbody = document.getElementById('log-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-[#5C6B73]">Chưa có bài làm nào phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((log, i) => `
+                <tr class="hover:bg-[#F7F4EE]/70 transition">
+                    <td class="py-3 px-4 font-semibold text-[#5C6B73]">${i + 1}</td>
+                    <td class="py-3 px-4 font-semibold text-[#1A242B]">${log.name}</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 bg-[#F3EFE6] border border-[#E5DEC9] rounded text-xs font-semibold text-[#1B4353]">${log.cls}</span></td>
+                    <td class="py-3 px-4 text-[#1A242B]">${log.examName}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${log.score10 >= 8 ? 'bg-emerald-100 text-emerald-900' : log.score10 >= 5 ? 'bg-[#1B4353]/15 text-[#1B4353]' : 'bg-rose-100 text-rose-900'}">${Number(log.score10).toFixed(2)}</span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-[#5C6B73]">${log.submittedAt || ''}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="viewLogDetail('${log.id}')" class="px-3 py-1 bg-[#1B4353] hover:bg-[#13313D] text-white text-xs font-semibold rounded-lg transition">Xem chi tiết</button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        window.exportLogsCSV = function() {
+            if (allLogs.length === 0) {
+                showModal('Chưa có dữ liệu', 'Hiện chưa có bài làm nào để xuất CSV.');
+                return;
+            }
+            const headers = ['STT', 'Ho ten', 'Lop', 'Bai thi', 'Diem (10)', 'TN dung', 'DS dung', 'Thoi gian lam', 'Thoi gian nop'];
+            const rows = allLogs.map((l, idx) => [
+                idx + 1,
+                `"${(l.name || '').replace(/"/g, '""')}"`,
+                `"${(l.cls || '').replace(/"/g, '""')}"`,
+                `"${(l.examName || '').replace(/"/g, '""')}"`,
+                l.score10,
+                `"${l.mcqCorrect}/${l.mcqTotal}"`,
+                `"${l.tfCorrect}/${l.tfTotal}"`,
+                `"${l.duration || ''}"`,
+                `"${l.submittedAt || ''}"`
+            ].join(','));
+            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `nhat-ky-lich-su-10-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        // Firebase Modal Helpers
+        window.openFirebaseModal = function() {
+            document.getElementById('firebase-config-input').value = localStorage.getItem(STORAGE_FB_KEY) || '';
+            const m = document.getElementById('firebase-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+        window.closeFirebaseModal = function() {
+            const m = document.getElementById('firebase-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+        window.saveFirebaseConfig = function() {
+            const val = document.getElementById('firebase-config-input').value.trim();
+            if (!val) return;
+            localStorage.setItem(STORAGE_FB_KEY, val);
+            closeFirebaseModal();
+            initRealtimeSync();
+            showModal('Đã lưu cấu hình', 'Đã kết nối Realtime DB. Hệ thống sẽ tự động đồng bộ bài làm xuyên thiết bị.');
+        };
+        window.clearFirebaseConfig = function() {
+            localStorage.removeItem(STORAGE_FB_KEY);
+            document.getElementById('firebase-config-input').value = '';
+            clearInterval(firebasePollInterval);
+            closeFirebaseModal();
+            initRealtimeSync();
+            showModal('Đã xóa cấu hình', 'Ứng dụng đã quay về chế độ BroadcastChannel + LocalStorage.');
+        };
+
+        window.viewLogDetail = function(logId) {
+            const log = allLogs.find(l => l.id === logId);
+            if (!log) return;
+            document.getElementById('detail-modal-title').textContent = `${log.name} — Lớp ${log.cls} (${log.score10}/10 điểm)`;
+            document.getElementById('detail-modal-subtitle').textContent = `Bài thi: ${log.examName} • Thời gian làm: ${log.duration} • Nộp lúc: ${log.submittedAt}`;
+            renderReviewDetails(document.getElementById('detail-modal-body'), log);
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeDetailModal = function() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Custom Modal
+        function showModal(title, message, isConfirm = false, onConfirm = null) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const actions = document.getElementById('modal-actions');
+            if (isConfirm) {
+                actions.innerHTML = `
+                    <button onclick="closeCustomModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold rounded-lg">Hủy</button>
+                    <button id="modal-confirm-btn" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold rounded-lg">Đồng ý</button>
+                `;
+                document.getElementById('modal-confirm-btn').onclick = () => {
+                    closeCustomModal();
+                    if (onConfirm) onConfirm();
+                };
+            } else {
+                actions.innerHTML = `<button onclick="closeCustomModal()" class="px-4 py-2 bg-blue-700 text-white text-sm font-semibold rounded-lg">Đã hiểu</button>`;
+            }
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeCustomModal = function() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Init App
+        renderTheory('all');
+        renderExamModes();
+        initRealtimeSync();
+    </script>
+</body>
+</html>
